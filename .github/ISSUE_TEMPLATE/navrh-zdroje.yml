@@ -1,0 +1,35 @@
+name: Návrh zdroje
+description: Navrhněte aplikaci, knihu, hardware, kurz nebo odkaz.
+labels: [návrh]
+body:
+  - type: input
+    id: name
+    attributes: { label: Název }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Odkaz }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategorie
+      options: [Aplikace, Hardware, Kutilský projekt, Literatura, Komunita / kurz, Jiné]
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Proč a pro koho
+      description: Krátce, co to je a komu se to hodí. Pokud to sami používáte, napište svou zkušenost (úroveň, jak dlouho).
+  - type: dropdown
+    id: a11y
+    attributes:
+      label: Funguje se čtečkou obrazovky?
+      options: [Nevím, Ano, Částečně, Ne]
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: Souhlasím, že můj text může být zveřejněn pod licencí CC BY-SA 4.0.
+          required: true

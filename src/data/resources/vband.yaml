@@ -1,0 +1,17 @@
+# Seed entry from the author's list. Facts to be verified before publishing.
+name: VBand
+url: https://hamradio.solutions/vband/
+category: app
+platforms: [web]
+price: unknown
+languages: [angličtina]
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-02
+    text: "S pastičkou přes rozebranou bluetooth klávesnici mě v prohlížeči rušilo zpoždění, tak jsem to odložil."
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "S USB interfacem (PE1HVH) jsem se k němu vrátil a trénuju v něm dávání."
+lastChecked: 2026-12-06
+draft: true

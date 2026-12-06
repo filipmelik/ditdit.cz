@@ -1,0 +1,70 @@
+---
+import { site } from '../data/site';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description = site.description, noindex = false, breadcrumbs = [], jsonLd = [] } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const fullTitle = isHome ? `${site.name} – ${title}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${site.url}/#author`,
+  name: site.author.name,
+  alternateName: site.author.callsign,
+  url: site.author.url,
+};
+
+const graph: Record<string, unknown>[] = [];
+if (isHome) {
+  graph.push(
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      description: site.description,
+      inLanguage: site.lang,
+      author: { '@id': `${site.url}/#author` },
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
+    person,
+  );
+}
+if (breadcrumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Úvod', href: '/' }, ...breadcrumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.href, site.url).href,
+    })),
+  });
+}
+graph.push(...jsonLd);
+const ld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) : null;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta name="author" content={`${site.author.name}, ${site.author.callsign}`} />
+
+<meta property="og:type" content={isHome ? 'website' : 'article'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+
+{ld && <script type="application/ld+json" set:html={ld} />}

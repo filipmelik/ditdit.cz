@@ -1,0 +1,40 @@
+---
+import { site, footerNav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <nav aria-label="Další stránky">
+      <ul>
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <section aria-labelledby="related-heading">
+      <h2 id="related-heading">Související weby</h2>
+      <ul>
+        {site.related.map((r) => <li><a href={r.url}>{r.name}</a> – {r.description}</li>)}
+      </ul>
+    </section>
+    <div class="meta">
+      <p>
+        Píše {site.author.name}, {site.author.callsign}.
+        Kontakt: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>,
+        návrhy přes <a href={`${site.repo}/issues`}>GitHub</a>.
+      </p>
+      <p>
+        Texty: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" rel="license">CC BY-SA 4.0</a>,
+        kód: <a href={`${site.repo}/blob/main/LICENSE`}>MIT</a>. Bez reklam, bez cookies, bez měření. © {year}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--bar); border-top: 1px solid var(--line); margin-top: 3rem; font-size: .95rem; color: var(--muted); }
+  .cols { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  h2 { font-size: 1rem; margin: 0 0 .4rem; color: var(--text); }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: .25rem; }
+  .meta { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .meta p { margin: 0 0 .3rem; }
+</style>

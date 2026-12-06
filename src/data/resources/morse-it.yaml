@@ -1,0 +1,13 @@
+name: Morse-It
+url: https://apps.apple.com/   # TODO: exact App Store link
+category: app
+platforms: [ios]
+price: unknown
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "začátečník"
+    text: "Doporučil mi ji Petr OK1PTR. Z aplikací mi nejvíc pomohla – na učení znaků i na dávání s pastičkou přes interface."
+lastChecked: 2026-12-06
+draft: true

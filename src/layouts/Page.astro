@@ -1,0 +1,43 @@
+---
+// Layout for Markdown/MDX content pages.
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    updated?: string;
+    draft?: boolean;
+  };
+}
+const { title, description, updated, draft } = Astro.props.frontmatter;
+const path = Astro.url.pathname;
+const updatedDate = updated ? new Date(updated) : null;
+---
+<Base title={title} description={description} noindex={draft} breadcrumbs={[{ name: title, href: path }]}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <ol>
+        <li><a href="/">Úvod</a></li>
+        <li><a href={path} aria-current="page">{title}</a></li>
+      </ol>
+    </nav>
+    <article class="prose">
+      <h1>{title}</h1>
+      <slot />
+      {updatedDate && (
+        <p class="updated">
+          Aktualizováno <time datetime={updated}>{updatedDate.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+        </p>
+      )}
+    </article>
+  </div>
+</Base>
+
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1.25rem 0 1.25rem; font-size: .9rem; color: var(--muted); }
+  .crumbs li + li::before { content: "·"; margin-right: .4rem; color: var(--accent); }
+  .crumbs a { color: var(--muted); }
+  .crumbs a[aria-current] { text-decoration: none; }
+  .updated { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+</style>

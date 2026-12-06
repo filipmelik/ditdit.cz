@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ditdit-dev",
+      "runtimeExecutable": "/opt/podman/bin/podman",
+      "runtimeArgs": ["compose", "up", "dev"],
+      "port": 4321
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+name: "Thomas K4SWL – QRPer (YouTube a web)"
+url: https://qrper.com/
+category: link
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [poslech skutečných spojení]
+summary: "TODO: krátký neutrální popis (1–2 věty). Videa z portable aktivací se skutečnými CW spojeními."
+links:
+  - label: YouTube kanál
+    url: https://www.youtube.com/@ThomasK4SWL
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-10
+    text: "Poslech videí z POTA a SOTA aktivací je pro mě hlavní trénink příjmu skutečného provozu."
+lastChecked: 2026-12-06
+draft: true

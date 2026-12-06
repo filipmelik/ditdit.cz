@@ -1,0 +1,15 @@
+name: LCWO – Learn CW Online
+url: https://lcwo.net/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina, čeština]  # TODO: verify Czech UI
+methods: [Koch]
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "úplný začátek"
+    text: "Začínal jsem tu Kochovou metodou, znaky na 25 WPM s rozestupy na 20 WPM, 10–20 minut před spaním. Neudržel jsem pravidelnost a moc mě to nebavilo – ale mnoha lidem to funguje skvěle."
+lastChecked: 2026-12-06
+draft: true

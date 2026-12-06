@@ -1,0 +1,17 @@
+---
+import ResourceCard from './ResourceCard.astro';
+import { getResources, type Resource } from '../scripts/resources';
+import { site } from '../data/site';
+
+type Category = Resource['data']['category'];
+interface Props { category: Category | Category[]; headingLevel?: 2 | 3 }
+const { category, headingLevel = 2 } = Astro.props;
+const items = await getResources(category);
+---
+{items.length > 0 ? (
+  <div class="resource-list">
+    {items.map((r) => <ResourceCard resource={r} headingLevel={headingLevel} />)}
+  </div>
+) : (
+  <p class="notice">Seznam se připravuje. Znáte něco, co sem patří? <a href={`${site.repo}/issues/new`}>Navrhněte to na GitHubu</a> nebo napište na <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.</p>
+)}

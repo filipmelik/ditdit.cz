@@ -1,0 +1,13 @@
+name: "Blog Milana OK1IF"
+url: https://ok1if.hamqth.com/
+category: link
+platforms: [web]
+price: free
+languages: [čeština]
+summary: "TODO: krátký neutrální popis (1–2 věty). Mimo jiné recenze telegrafních klíčů a pastiček."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-08
+    text: "Podle jeho recenzí jsem si vybral pastičky TUMD (přenosnou i stolní) a jsem s nimi spokojený."
+lastChecked: 2026-12-06
+draft: true

@@ -1,0 +1,5 @@
+# ditdit.cz – all crawlers welcome, including AI crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://ditdit.cz/sitemap-index.xml

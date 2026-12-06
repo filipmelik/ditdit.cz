@@ -1,0 +1,22 @@
+name: "Vibroplex – poloautomatický klíč (bug)"
+url: https://www.vibroplex.com/
+category: hardware
+platforms: [device]
+price: paid
+methods: [bug]
+summary: "TODO: krátký neutrální popis (1–2 věty). Nejstarší výrobce mechanických poloautomatických klíčů (od roku 1905), nové klíče se vyrábějí dodnes."
+lessGoodFor: "Úplné začátky – bug je potřeba seřídit a naučit se ovládat; pro start je jednodušší pastička s elektronickým klíčovačem."
+links:
+  - label: "Návod na seřízení (VE2AGO, PDF)"
+    url: https://www.vibroplex.com/techdocs/champion_adjustments.pdf
+  - label: "3D tištěné prodloužení ramene pro pomalejší tečky"
+    url: https://www.printables.com/model/1199720-extension-arm-to-slow-vibroplex-cw-bugs
+  - label: "Renovace bugu z roku 1942 (seriál na melik.cz)"
+    url: https://melik.cz/posts/vibroplex-bug-restoration-part-1/
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-06
+    level: "~15 WPM"
+    text: "Renovoval jsem originál z roku 1942. I nejpomalejší nastavení bylo na mě rychlé, s prodlouženým ramenem dává tečky kolem 20 WPM. Doma už nic jiného nepoužívám, i když se ho pořád učím."
+lastChecked: 2026-12-06
+draft: true

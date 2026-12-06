@@ -1,0 +1,25 @@
+name: "NR7Y CW firmware (Brass) pro Quansheng UV-K5 / UV-K1"
+url: https://briand.github.io/cw-firmware-docs/
+category: diy
+platforms: [device]
+price: free
+priceNote: open source, licence Apache 2.0
+languages: [angličtina]
+methods: [cvičný bzučák, Farnsworth, volačky]
+accessibility:
+  status: partial
+  note: "Původní UV-K5 (v1) má hlasové hlášení menu a režim pro nevidomé. U verze pro UV-K5 v3 a UV-K1 hlasové hlášení dokumentované není."
+summary: "Upravený firmware, který z levné ruční radiostanice dělá telegrafní stanici i trenažér: elektronický klíč (iambic A/B, Ultimatic, bug), cvičný bzučák bez vysílání s dekódováním na displeji a na UV-K5 v3 / UV-K1 i dril volaček s Farnsworthovým tempem."
+goodFor: "Kdo už má Quansheng a chce trénovat dávání s pastičkou bez dalšího hardwaru."
+lessGoodFor: "Systematické učení znaků – chybí Kochova metoda i náhodné skupiny."
+warnings:
+  - "Nahrání špatné verze nebo špatným nástrojem může stanici znefunkčnit. Předem zálohujte kalibraci."
+  - "Některé kusy označené „V3“ jsou ve skutečnosti verze 2 a nejsou podporované."
+  - "Připojení pastičky přes jack vyžaduje úpravu desky (ztráta záruky, nefunguje pak PTT externího mikrofonu). Alternativou je kabel USB-C–jack (v3/K1)."
+links:
+  - label: "Firmware pro UV-K5 v3 / UV-K1 (Brass)"
+    url: https://github.com/briand/uv-k1-k5v3-firmware-custom
+  - label: "Firmware pro původní UV-K5 (v1)"
+    url: https://github.com/briand/uv-k5-firmware-custom-cw
+lastChecked: 2026-12-06
+draft: true

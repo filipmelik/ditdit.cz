@@ -1,0 +1,74 @@
+---
+import type { Resource } from '../scripts/resources';
+import { labels } from '../scripts/resources';
+
+interface Props { resource: Resource; headingLevel?: 2 | 3 }
+const { resource, headingLevel = 3 } = Astro.props;
+const d = resource.data;
+const H = `h${headingLevel}`;
+const month = (ym: string) => {
+  const [y, m] = ym.split('-');
+  return `${Number(m)}/${y}`;
+};
+---
+<article class="card" id={resource.id} aria-labelledby={`${resource.id}-name`}>
+  {d.pick && <p class="pick">Vybráno autorem</p>}
+  {d.draft && <p class="draft">Koncept – nezveřejní se</p>}
+  <H class="name" id={`${resource.id}-name`}>
+    <a href={d.url}>{d.name}</a>
+  </H>
+  <ul class="tags" aria-label="Vlastnosti">
+    {d.platforms.map((p) => <li>{labels.platform[p]}</li>)}
+    <li>{labels.price[d.price]}{d.priceNote && ` (${d.priceNote})`}</li>
+    {d.languages.length > 0 && <li>jazyk: {d.languages.join(', ')}</li>}
+    {d.methods.map((m) => <li>{m}</li>)}
+    <li class="a11y">čtečka obrazovky: {labels.a11y[d.accessibility.status]}</li>
+  </ul>
+  <p>{d.summary}</p>
+  {d.accessibility.note && <p class="a11y-note"><strong>Přístupnost:</strong> {d.accessibility.note}</p>}
+  {(d.goodFor || d.lessGoodFor) && (
+    <dl class="fit">
+      {d.goodFor && <div><dt>Hodí se pro</dt><dd>{d.goodFor}</dd></div>}
+      {d.lessGoodFor && <div><dt>Méně pro</dt><dd>{d.lessGoodFor}</dd></div>}
+    </dl>
+  )}
+  {d.warnings.length > 0 && (
+    <div class="warn">
+      <p><strong>Pozor:</strong></p>
+      <ul>{d.warnings.map((w) => <li>{w}</li>)}</ul>
+    </div>
+  )}
+  {d.links.length > 0 && (
+    <ul class="links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+  )}
+  {d.notes.map((n) => (
+    <blockquote class="note">
+      <p class="who">{n.author} · {month(n.date)}{n.level && ` · ${n.level}`}</p>
+      <p>{n.text}</p>
+    </blockquote>
+  ))}
+  <p class="checked">Ověřeno <time datetime={d.lastChecked.toISOString().slice(0, 10)}>{d.lastChecked.toLocaleDateString('cs-CZ')}</time></p>
+</article>
+
+<style>
+  .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.15rem; margin: 0 0 1.25rem; }
+  .card > :last-child { margin-bottom: 0; }
+  .pick, .draft { margin: 0 0 .2rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-text); }
+  .draft { color: #b3261e; }
+  .name { margin: 0 0 .3rem; font-size: 1.15rem; }
+  .name a { color: var(--text); }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .4rem 0 .7rem; padding: 0; }
+  .tags li { font-size: .82rem; padding: .1rem .55rem; border-radius: 999px; background: var(--chip); }
+  .tags .a11y { outline: 1px solid var(--accent); }
+  .fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem 1rem; font-size: .95rem; }
+  .fit dt { font-weight: 700; }
+  .fit dd { margin: 0; color: var(--muted); }
+  .warn { font-size: .95rem; }
+  .warn p { margin-bottom: .2rem; }
+  .warn ul { margin-top: 0; padding-left: 1.2rem; }
+  .links { padding-left: 1.2rem; font-size: .95rem; }
+  .note { margin: 0 0 1rem; border-left: 4px solid var(--accent); background: var(--note-bg); padding: .6rem .85rem; border-radius: 0 var(--radius) var(--radius) 0; }
+  .note p { margin: 0; }
+  .note .who { font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: .15rem; }
+  .checked { font-size: .82rem; color: var(--muted); }
+</style>

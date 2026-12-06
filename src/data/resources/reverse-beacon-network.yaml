@@ -1,0 +1,13 @@
+name: "Reverse Beacon Network (RBN)"
+url: https://www.reversebeacon.net/
+category: link
+platforms: [web]
+price: free
+languages: [angličtina]
+summary: "Síť automatických přijímačů, které dekódují telegrafní výzvy a hlásí, kdo vás slyší a jak silně. Užitečné hlavně na začátku, když nevíte, jestli vás vůbec někdo slyší."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-08
+    text: "Při první CW aktivaci mě RBN zachytila během chvilky po první výzvě – hned jsem věděl, že signál jde ven."
+lastChecked: 2026-12-06
+draft: true

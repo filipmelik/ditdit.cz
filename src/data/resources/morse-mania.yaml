@@ -1,0 +1,16 @@
+name: Morse Mania
+url: https://dong.digital/morsemania/
+category: app
+platforms: [ios]
+price: unknown
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-02
+    level: "začátečník"
+    text: "Skvělá aplikace na učení znaků, chystám se k ní připojit pastičku na dávání."
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "S odstupem: vydrželo mi to jen krátce, víc mi sedla Morse-It."
+lastChecked: 2026-12-06
+draft: true

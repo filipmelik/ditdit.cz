@@ -1,0 +1,51 @@
+name: ditdit
+
+# Everything runs in containers; nothing is installed on the host.
+# Works with `docker compose` and `podman compose`.
+#   docker compose run --rm install   # npm install (first run / after package.json changes)
+#   docker compose up dev             # http://localhost:4321
+#   docker compose run --rm build     # -> ./dist
+#   docker compose run --rm check     # HTML validation + accessibility (needs ./dist)
+#   docker compose run --rm links     # link checker on ./dist (internal links only)
+
+x-node: &node
+  build:
+    context: .
+    dockerfile: Dockerfile
+  volumes:
+    - ./:/app
+  environment:
+    - ASTRO_TELEMETRY_DISABLED=1
+
+services:
+  install:
+    <<: *node
+    command: npm install --no-audit --no-fund
+
+  dev:
+    <<: *node
+    command: npm run dev
+    environment:
+      - ASTRO_TELEMETRY_DISABLED=1
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - "4321:4321"
+
+  build:
+    <<: *node
+    command: npm run build
+
+  check:
+    build:
+      context: .
+      dockerfile: Dockerfile.check
+    volumes:
+      - ./:/app
+    command: sh -c "npm run check:html && npm run check:a11y"
+
+  links:
+    image: docker.io/lycheeverse/lychee:latest
+    volumes:
+      - ./:/input:ro
+    working_dir: /input
+    command: --offline --no-progress --root-dir /input/dist "dist/**/*.html"

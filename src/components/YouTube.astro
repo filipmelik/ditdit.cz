@@ -1,0 +1,43 @@
+---
+// Privacy-friendly YouTube embed: nothing is loaded from Google until the
+// visitor clicks. Without JS it is a plain link to the video.
+interface Props { id: string; title: string; start?: number }
+const { id, title, start } = Astro.props;
+const watch = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
+---
+<figure class="yt" data-yt-id={id} data-yt-start={start ?? ''} data-yt-title={title}>
+  <a class="yt-link" href={watch}>
+    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-title">{title}</span>
+    <span class="yt-hint">Video na YouTube. Přehrávač se načte až po kliknutí.</span>
+  </a>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt[data-yt-id]').forEach((fig) => {
+    const link = fig.querySelector('a');
+    if (!link) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const { ytId, ytStart, ytTitle } = fig.dataset;
+      const iframe = document.createElement('iframe');
+      const params = new URLSearchParams({ autoplay: '1', rel: '0' });
+      if (ytStart) params.set('start', ytStart);
+      iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?${params}`;
+      iframe.title = ytTitle ?? 'Video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      link.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .yt { margin: 0 0 1.25rem; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--bar); border: 1px solid var(--line); }
+  .yt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; height: 100%; padding: 1rem; text-align: center; color: var(--text); text-decoration: none; }
+  .yt-play { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; }
+  .yt-title { font-weight: 700; }
+  .yt-hint { font-size: .85rem; color: var(--muted); }
+  .yt :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+</style>

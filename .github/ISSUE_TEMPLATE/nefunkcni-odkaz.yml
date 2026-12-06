@@ -1,0 +1,12 @@
+name: Nefunkční odkaz nebo chyba
+description: Odkaz nefunguje nebo je na webu chyba.
+labels: [oprava]
+body:
+  - type: input
+    id: page
+    attributes: { label: Stránka na ditdit.cz }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: Co je špatně }
+    validations: { required: true }

@@ -1,0 +1,15 @@
+name: MorseInvaders
+url: https://morseinvaders.com/
+category: app
+platforms: [web]
+price: unknown
+languages: [angličtina]
+methods: [hra, dávání]
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "~15 WPM"
+    text: "Hraju s pastičkou připojenou přes USB interface. Součást mého pravidelného tréninku."
+lastChecked: 2026-12-06
+draft: true

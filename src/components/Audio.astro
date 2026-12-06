@@ -1,0 +1,20 @@
+---
+// Native audio player with a caption. Pass a path without extension;
+// expects <src>.ogg and <src>.mp3 to exist in /public.
+interface Props { src: string; caption: string }
+const { src, caption } = Astro.props;
+---
+<figure class="audio">
+  <audio controls preload="none">
+    <source src={`${src}.ogg`} type="audio/ogg" />
+    <source src={`${src}.mp3`} type="audio/mpeg" />
+    <a href={`${src}.mp3`}>Stáhnout nahrávku (MP3)</a>
+  </audio>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .audio { margin: 0 0 1.25rem; }
+  audio { width: 100%; max-width: 28rem; display: block; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+</style>

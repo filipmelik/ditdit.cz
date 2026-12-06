@@ -1,0 +1,18 @@
+name: "Externí klávesnice pamětí pro IC-705 / ARK-705"
+url: https://melik.cz/posts/ic-705-memory-keyboard/
+category: diy
+platforms: [device]
+price: free
+priceNote: vlastní stavba
+languages: [angličtina]
+summary: "Fóliová klávesnice na kleci Windcamp ARK-705 se čtyřmi tlačítky pro osm pamětí CW klíčovače IC-705 a jackem pro klíč. Výzvu tak pustíte jedním stiskem."
+goodFor: "Portable provoz s IC-705: volání výzvy z paměti, když si potřebujete na chvíli odskočit."
+links:
+  - label: "Inspirace: ON5IA Icom External Keypad Project"
+    url: https://www.golb.be/icom-external-keypad-project/
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "Vlastní stavba. Klávesnice WIMO mi přišla velká a drahá, tahle je placatá a stačí mi."
+lastChecked: 2026-12-06
+draft: true

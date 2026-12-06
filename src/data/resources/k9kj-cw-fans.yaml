@@ -1,0 +1,15 @@
+name: "K9KJ CW Fans (YouTube)"
+url: https://www.youtube.com/@k9kj
+category: link
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [video lekce]
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-02
+    level: "začátečník"
+    text: "Lekce jsem poslouchal cestou ze školy, kam vodím syna. Dobré využití času, kdy stejně jen jdete."
+lastChecked: 2026-12-06
+draft: true

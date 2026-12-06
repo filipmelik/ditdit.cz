@@ -1,0 +1,22 @@
+---
+// Morse code drawn as dot/dash shapes; screen readers get "tečka čárka".
+// Usage: <MorseCode code=".-" />  or  <MorseCode text="K" /> (lookup)
+import { MORSE } from '../scripts/morse';
+
+interface Props { code?: string; text?: string }
+const { text } = Astro.props;
+const code = Astro.props.code ?? (text ? MORSE[text.toUpperCase()] ?? '' : '');
+const spoken = [...code].map((c) => (c === '.' ? 'tečka' : 'čárka')).join(' ');
+---
+<span class="morse">
+  <span class="shapes" aria-hidden="true">{[...code].map((c) => <i class={c === '.' ? 'd' : 'h'} />)}</span>
+  <span class="sr-only">{spoken}</span>
+</span>
+
+<style>
+  .shapes { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+  i { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; }
+  .d { width: 8px; }
+  .h { width: 24px; }
+  @media (forced-colors: active) { i { background: CanvasText; } }
+</style>

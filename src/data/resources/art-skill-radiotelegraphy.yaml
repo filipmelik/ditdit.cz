@@ -1,0 +1,10 @@
+name: "The Art and Skill of Radio-Telegraphy"
+url: https://www.lulu.com/   # TODO: exact link (free PDF + print on demand)
+category: book
+platforms: [pdf, print]
+price: free
+priceNote: tisk na objednávku za cenu tisku
+languages: [angličtina]
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+lastChecked: 2026-12-06
+draft: true

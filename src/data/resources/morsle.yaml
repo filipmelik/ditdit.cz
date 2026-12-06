@@ -1,0 +1,13 @@
+name: Morsle
+url: https://morsle.fun/
+category: app
+platforms: [web]
+price: unknown
+summary: "TODO: krátký neutrální popis (1–2 věty)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "~15 WPM"
+    text: "Každý den na patnáctiminutové procházce přepisuju volačky. Krátké, zábavné a dá se to dělat pravidelně."
+lastChecked: 2026-12-06
+draft: true

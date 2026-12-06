@@ -1,0 +1,14 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "elements": [
+    "html5",
+    "./.htmlvalidate-elements.json"
+  ],
+  "rules": {
+    "no-inline-style": "off",
+    "long-title": "off",
+    "void-style": "off"
+  }
+}

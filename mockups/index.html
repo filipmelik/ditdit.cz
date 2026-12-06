@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ditdit.cz — návrhy vizuální identity</title>
+<!-- Mockup only: production will self-host a subset of the fonts, no Google requests. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.5rem 4rem;
+    font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    background: #e9e9e6; color: #222;
+  }
+  .page-head { max-width: 1240px; margin: 0 auto 2rem; }
+  .page-head h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+  .page-head p { margin: 0; color: #555; max-width: 70ch; }
+
+  section.direction { max-width: 1240px; margin: 0 auto 3.5rem; }
+  section.direction > h2 { font-size: 1.35rem; margin: 0 0 .2rem; }
+  section.direction > p.desc { margin: 0 0 1rem; color: #555; max-width: 80ch; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.25rem; }
+  .frame-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #666; margin: 0 0 .35rem; }
+
+  /* ---------- the mock site, driven by tokens ---------- */
+  .site {
+    --radius: 10px;
+    background: var(--bg); color: var(--text);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08);
+    font-size: 16px; line-height: 1.55;
+  }
+  .site a { color: var(--link); text-underline-offset: .18em; }
+  .site header {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .9rem 1.4rem; border-bottom: 1px solid var(--line); background: var(--bar);
+  }
+  .logo { display: flex; align-items: center; gap: .45rem; text-decoration: none; color: var(--text) !important; }
+  .logo svg { display: block; }
+  .logo span { font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; }
+  .logo span b { color: var(--accent-text); font-weight: 800; }
+  nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; font-size: .92rem; }
+  nav a { color: var(--text) !important; text-decoration: none; }
+  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .theme-btn {
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    border-radius: 999px; width: 2rem; height: 2rem; font-size: 1rem; cursor: pointer;
+  }
+
+  main { padding: 1.6rem 1.4rem 1.8rem; }
+  .hero h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 .6rem; letter-spacing: -.01em; }
+  .hero p { margin: 0 0 1rem; color: var(--muted); max-width: 52ch; }
+  .btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: .55rem 1rem; border-radius: var(--radius);
+    font-weight: 600; text-decoration: none !important; border: 2px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--on-accent) !important; }
+  .btn.secondary { color: var(--text) !important; }
+
+  .divider { display: flex; align-items: center; gap: .6rem; margin: 1.5rem 0 1.1rem; color: var(--muted); }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .divider i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  h2.sec { font-size: 1.15rem; margin: 0 0 .7rem; }
+
+  .card {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .card h3 { margin: 0 0 .15rem; font-size: 1.1rem; }
+  .card h3 small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .6rem; padding: 0; list-style: none; }
+  .tags li { font-size: .78rem; padding: .1rem .5rem; border-radius: 999px; background: var(--chip); color: var(--text); }
+  .tags li.a11y { outline: 1px solid var(--accent); }
+  .card p { margin: 0 0 .5rem; }
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; font-size: .9rem; margin-bottom: .7rem; }
+  .fit dt { font-weight: 600; }
+  .fit dd { margin: 0; color: var(--muted); }
+  .note {
+    border-left: 4px solid var(--accent); background: var(--note-bg);
+    padding: .55rem .8rem; border-radius: 0 var(--radius) var(--radius) 0; font-size: .92rem;
+  }
+  .note .who { font-weight: 600; display: block; font-size: .82rem; color: var(--muted); }
+  .pick { font-size: .75rem; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: .06em; }
+
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  caption { text-align: left; color: var(--muted); font-size: .85rem; padding-bottom: .3rem; }
+  th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font-weight: 600; font-size: .85rem; color: var(--muted); }
+  td.char { font-weight: 800; font-size: 1.1rem; width: 3rem; }
+  .morse { font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; font-size: 1.25rem; letter-spacing: .15em; color: var(--accent-text); }
+  .morse { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+  .morse i { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; }
+  .morse i.d { width: 8px; }
+  .morse i.h { width: 24px; }
+  .t2 .morse i { box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .play {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: .15rem .65rem; font: inherit; font-size: .85rem; cursor: pointer;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .site footer { border-top: 1px solid var(--line); padding: .8rem 1.4rem; font-size: .8rem; color: var(--muted); background: var(--bar); }
+
+  /* ---------- 1: Mosaz a papír ---------- */
+  .t1-light {
+    --bg:#f7f2e7; --bar:#efe7d6; --surface:#fffdf8; --text:#1d1a16; --muted:#5c5446;
+    --line:#d9cdb5; --accent:#a87a1e; --accent-text:#7a5510; --on-accent:#fffdf8;
+    --link:#7a5510; --chip:#ece2cc; --note-bg:#f3ead6;
+  }
+  .t1-dark {
+    --bg:#1b1813; --bar:#14120e; --surface:#24201a; --text:#efe6d2; --muted:#b9ad94;
+    --line:#3b342a; --accent:#d9a845; --accent-text:#e8bd62; --on-accent:#1b1813;
+    --link:#e8bd62; --chip:#332c22; --note-bg:#2b251c;
+  }
+  .t1-light .site, .t1-dark .site { font-feature-settings: "ss01"; }
+  .t1 .hero h1 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 700; }
+
+  /* ---------- 2: Ladicí stupnice ---------- */
+  .t2-dark {
+    --bg:#121518; --bar:#0c0e10; --surface:#1a1e22; --text:#ece4d0; --muted:#a8a290;
+    --line:#2a3036; --accent:#ffb347; --accent-text:#ffbf63; --on-accent:#121518;
+    --link:#ffbf63; --chip:#252a30; --note-bg:#1f1a12;
+  }
+  .t2-light {
+    --bg:#fbf8f1; --bar:#f2ede1; --surface:#ffffff; --text:#1c1f22; --muted:#55574f;
+    --line:#ddd6c6; --accent:#b35a00; --accent-text:#8f4700; --on-accent:#ffffff;
+    --link:#8f4700; --chip:#efe8d8; --note-bg:#fbf0e0;
+  }
+  .t2 .morse { text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .t2 .logo svg circle { filter: drop-shadow(0 0 4px var(--accent)); }
+  .t2 .hero { background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%); margin: -1.6rem -1.4rem 0; padding: 1.6rem 1.4rem .2rem; }
+
+  /* ---------- 3: Klidná moderna ---------- */
+  .t3-light {
+    --bg:#ffffff; --bar:#f6f8f8; --surface:#ffffff; --text:#16191d; --muted:#535b63;
+    --line:#dfe4e6; --accent:#0b6e75; --accent-text:#0b6e75; --on-accent:#ffffff;
+    --link:#0b6e75; --chip:#eef3f4; --note-bg:#eef6f6;
+  }
+  .t3-dark {
+    --bg:#0f1417; --bar:#0b0f11; --surface:#151c20; --text:#e6ecee; --muted:#9fabb1;
+    --line:#26323a; --accent:#4fc3c9; --accent-text:#6fd3d8; --on-accent:#0f1417;
+    --link:#6fd3d8; --chip:#1d272d; --note-bg:#14252a;
+  }
+  .t3 .site { --radius: 6px; }
+  .t3 .card { box-shadow: 0 1px 0 var(--line); }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>ditdit.cz — tři směry vizuální identity</h1>
+  <p>Stejný obsah, tři palety, každá ve světlé i tmavé variantě. Písmo všude Atkinson Hyperlegible Next (text) a Atkinson Hyperlegible Mono (morseovka). Logo: slovo „ditdit" se dvěma tečkami. Obsah karet je jen ukázkový.</p>
+</div>
+
+<template id="mock">
+  <div class="site">
+    <header>
+      <a class="logo" href="#" aria-label="ditdit.cz, úvodní stránka">
+        <svg width="30" height="14" viewBox="0 0 30 14" aria-hidden="true">
+          <circle cx="7" cy="7" r="5" fill="var(--accent)"/>
+          <circle cx="23" cy="7" r="5" fill="var(--accent)"/>
+        </svg>
+        <span>ditdit<b>.cz</b></span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="#">Začínáme</a></li>
+          <li><a href="#">Metody</a></li>
+          <li><a href="#" aria-current="page">Aplikace</a></li>
+          <li><a href="#">Hardware</a></li>
+          <li><a href="#">Odkazy</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Přepnout tmavý režim">◐</button>
+    </header>
+    <main>
+      <div class="hero">
+        <h1>Morseovka pro radioamatéry. Rozcestník pro začátečníky.</h1>
+        <p>Přehled metod, aplikací, klíčů a literatury pro učení telegrafie. Píše ho začátečník pro začátečníky. Nejde o kurz, jen o upřímný průvodce tím, co existuje.</p>
+        <div class="btns">
+          <a class="btn primary" href="#">Kde začít</a>
+          <a class="btn secondary" href="#">Přehled aplikací</a>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"><i></i><i></i></div>
+
+      <h2 class="sec">Aplikace</h2>
+      <article class="card">
+        <span class="pick">Vybráno autorem</span>
+        <h3>Ukázková aplikace <small>· web</small></h3>
+        <ul class="tags" aria-label="Vlastnosti">
+          <li>web</li><li>zdarma</li><li>angličtina</li><li>Koch</li>
+          <li class="a11y">čtečka obrazovky: částečně</li>
+        </ul>
+        <p>Krátký neutrální popis toho, co aplikace dělá, na jednu až dvě věty.</p>
+        <dl class="fit">
+          <div><dt>Hodí se pro</dt><dd>úplné začátky, denní trénink</dd></div>
+          <div><dt>Méně pro</dt><dd>trénink nad 25 WPM</dd></div>
+        </dl>
+        <div class="note">
+          <span class="who">OK1GOD · 11/2026 · začátečník, ~10 WPM</span>
+          Pomohla mi naučit se písmena podle zvuku, po měsíci mě ale přestala bavit.
+        </div>
+      </article>
+
+      <h2 class="sec">Abeceda</h2>
+      <table>
+        <caption>Ukázka tabulky znaků se zvukem</caption>
+        <thead><tr><th scope="col">Znak</th><th scope="col">Kód</th><th scope="col">Poslech</th></tr></thead>
+        <tbody>
+          <tr><td class="char">A</td><td><span class="morse" aria-hidden="true"><i class="d"></i><i class="h"></i></span><span class="sr-only">tečka čárka</span></td><td><button class="play" type="button">▶ Přehrát A</button></td></tr>
+          <tr><td class="char">B</td><td><span class="morse" aria-hidden="true"><i class="h"></i><i class="d"></i><i class="d"></i><i class="d"></i></span><span class="sr-only">čárka tečka tečka tečka</span></td><td><button class="play" type="button">▶ Přehrát B</button></td></tr>
+          <tr><td class="char">K</td><td><span class="morse" aria-hidden="true"><i class="h"></i><i class="d"></i><i class="h"></i></span><span class="sr-only">čárka tečka čárka</span></td><td><button class="play" type="button">▶ Přehrát K</button></td></tr>
+        </tbody>
+      </table>
+    </main>
+    <footer>Texty CC BY-SA 4.0 · kód MIT · <a href="#">hamakademie.cz</a> · <a href="#">hamotazky.cz</a></footer>
+  </div>
+</template>
+
+<section class="direction t1">
+  <h2>1 · Mosaz a papír</h2>
+  <p class="desc">Teplý papírový podklad, inkoustově černý text a mosazný akcent jako na starém telegrafním klíči. Nadpis na úvodní stránce je patkový. Působí klidně a „knižně".</p>
+  <div class="pair">
+    <div class="t1-light"><p class="frame-label">Světlý</p><div data-mock></div></div>
+    <div class="t1-dark"><p class="frame-label">Tmavý</p><div data-mock></div></div>
+  </div>
+</section>
+
+<section class="direction t2">
+  <h2>2 · Ladicí stupnice</h2>
+  <p class="desc">Primárně tmavý vzhled s jantarovou „září" jako stupnice elektronkového přijímače. Má jemný efekt záře u teček a značek. Nejvíc „rádiový" charakter.</p>
+  <div class="pair">
+    <div class="t2-dark"><p class="frame-label">Tmavý</p><div data-mock></div></div>
+    <div class="t2-light"><p class="frame-label">Světlý</p><div data-mock></div></div>
+  </div>
+</section>
+
+<section class="direction t3">
+  <h2>3 · Klidná moderna</h2>
+  <p class="desc">Neutrální bílá a šedá s jednou signální barvou (petrolejová). Má menší zaoblení a čisté linie. Nejvíc „nástroj", nejméně nostalgie.</p>
+  <div class="pair">
+    <div class="t3-light"><p class="frame-label">Světlý</p><div data-mock></div></div>
+    <div class="t3-dark"><p class="frame-label">Tmavý</p><div data-mock></div></div>
+  </div>
+</section>
+
+<script>
+  const tpl = document.getElementById('mock');
+  document.querySelectorAll('[data-mock]').forEach(el => el.replaceWith(tpl.content.cloneNode(true)));
+</script>
+</body>
+</html>
