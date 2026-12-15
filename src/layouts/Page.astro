@@ -1,6 +1,7 @@
 ---
 // Layout for Markdown/MDX content pages.
 import Base from './Base.astro';
+import { nav } from '../data/site';
 
 interface Props {
   frontmatter: {
@@ -13,12 +14,23 @@ interface Props {
 const { title, description, updated, draft } = Astro.props.frontmatter;
 const path = Astro.url.pathname;
 const updatedDate = updated ? new Date(updated) : null;
+
+// Breadcrumbs follow the URL: /pribehy/ok1god/ → Úvod · Příběhy · Můj příběh.
+// Parent sections take their name from the main menu; a parent missing there is skipped.
+const segments = path.split('/').filter(Boolean);
+const parents = segments.slice(0, -1).flatMap((_, i) => {
+  const href = `/${segments.slice(0, i + 1).join('/')}/`;
+  const item = nav.find((n) => n.href === href);
+  return item ? [{ name: item.label, href }] : [];
+});
+const crumbs = [...parents, { name: title, href: path }];
 ---
-<Base title={title} description={description} noindex={draft} breadcrumbs={[{ name: title, href: path }]}>
+<Base title={title} description={description} noindex={draft} breadcrumbs={crumbs}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Drobečková navigace">
       <ol>
         <li><a href="/">Úvod</a></li>
+        {parents.map((c) => <li><a href={c.href}>{c.name}</a></li>)}
         <li><a href={path} aria-current="page">{title}</a></li>
       </ol>
     </nav>
