@@ -1,0 +1,18 @@
+---
+layout: ../layouts/Page.astro
+title: "Kurzy telegrafie"
+description: "Kurzy telegrafie pro začátečníky: kurzy Českého radioklubu, CW Academy klubu CWops, Long Island CW Club a další."
+updated: 2026-12-10
+---
+import ResourceList from '../components/ResourceList.astro';
+import { site } from '../data/site';
+
+Kurz ti dá strukturovaný učební plán, termíny, zkušeného lektora a partu lidí, kteří jsou na tom stejně.
+To je pro motivaci k nezaplacení. Kurzy Českého radioklubu jsou v češtině, ale nemají pravidelně vypisované termíny.
+Většina ostatních kurzů probíhá online a v angličtině. Jak se s angličtinou poprat, píšu na stránce
+[Jak začít](/jak-zacit/).
+
+<ResourceList category="course" newTab />
+
+Chybí tu nějaký kurz? Dej vědět na <a href={`mailto:${site.author.email}`}>{site.author.email}</a> nebo
+přes <a href={`${site.repo}/issues/new`}>GitHub</a> a rád ho přidám.

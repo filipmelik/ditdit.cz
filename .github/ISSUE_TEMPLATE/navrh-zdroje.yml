@@ -1,5 +1,5 @@
 name: Návrh zdroje
-description: Navrhněte aplikaci, knihu, hardware, kurz nebo odkaz.
+description: Navrhni aplikaci, knihu, hardware, kurz nebo odkaz.
 labels: [návrh]
 body:
   - type: input
@@ -14,13 +14,13 @@ body:
     id: category
     attributes:
       label: Kategorie
-      options: [Aplikace, Hardware, Kutilský projekt, Literatura, Komunita / kurz, Jiné]
+      options: [Aplikace, Hardware, Literatura, Komunita / kurz, Jiné]
     validations: { required: true }
   - type: textarea
     id: why
     attributes:
       label: Proč a pro koho
-      description: Krátce, co to je a komu se to hodí. Pokud to sami používáte, napište svou zkušenost (úroveň, jak dlouho).
+      description: Krátce, co to je a komu se to hodí. Pokud to sám používáš, napiš svou zkušenost (úroveň, jak dlouho).
   - type: dropdown
     id: a11y
     attributes:

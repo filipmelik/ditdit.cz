@@ -8,12 +8,12 @@ Source posts are linked from the adapted pages ("Původně vyšlo na …"), whic
 
 | # | Post | Where | Date | Use on ditdit.cz |
 |---|---|---|---|---|
-| 1 | **Rok 2025, telegrafie a já** | [amaradio.cz](https://amaradio.cz/rok-2025-telegrafie-a-ja/) | 2026-01-03 | **Backbone of `/muj-pribeh/`**: the full learning year, what worked and what didn't. Also the source of most experience notes (below) |
-| 2 | My first CW contact | [melik.cz](https://melik.cz/posts/my-first-cw-contact/) | 2025-02-24 | `/muj-pribeh/` chapter "První spojení"; tips for `/provoz/` (first QSO, break-in off for sending practice) |
-| 3 | Můj první CW portable – POTA CZ-0010 / My first CW portable operation | [amaradio.cz](https://amaradio.cz/muj-prvni-cw-portable-pota-cz-0010/), [melik.cz](https://melik.cz/posts/my-first-cw-portable-operation/) | 2025-08-27/29 | `/muj-pribeh/` chapter "První CW portable"; `/provoz/` (calling CQ slowly, asking for repeats, RBN, no decoder) |
-| 4 | Restoration of 1942 Vibroplex Bug, parts 1–4 | melik.cz [1](https://melik.cz/posts/vibroplex-bug-restoration-part-1/) [2](https://melik.cz/posts/vibroplex-bug-restoration-part-2/) [3](https://melik.cz/posts/vibroplex-bug-restoration-part-3/) [4](https://melik.cz/posts/vibroplex-bug-restoration-part-4/) | 2026-06-07…11 | Short summary + links on `/hardware/` (bug section) and `/kutilske-projekty/`; adjustment tips (VE2AGO guide, slowing arm) into the bug entry. Not republished in full: too niche for beginners |
-| 5 | External memory keypad for IC-705 / ARK-705 | [melik.cz](https://melik.cz/posts/ic-705-memory-keyboard/) | 2026-01-31 | `/kutilske-projekty/` entry (CW memory keyer for portable CQ) |
-| 6 | Satelity, BKG a legrace s pány Yagim a Udou / Satellites, BKG… | [amaradio.cz](https://amaradio.cz/satelity-bkg-a-legrace-s-pany-yagim-a-udou/), [melik.cz](https://melik.cz/posts/sattelites-bkg-and-yagi/) | 2026-10 | Only the CW intro: current progress (≈15 WPM QSO, 20–25 WPM callsigns) as the latest `/muj-pribeh/` update; BKG entry on `/komunita/` |
+| 1 | **Rok 2025, telegrafie a já** | [amaradio.cz](https://amaradio.cz/rok-2025-telegrafie-a-ja/) | 2026-01-03 | **Backbone of `/pribehy/ok1god/`**: the full learning year, what worked and what didn't. Also the source of most experience notes (below) |
+| 2 | My first CW contact | [melik.cz](https://melik.cz/posts/my-first-cw-contact/) | 2025-02-24 | `/pribehy/ok1god/` chapter "První spojení"; tips for `/provoz/` (first QSO, break-in off for sending practice) |
+| 3 | Můj první CW portable – POTA CZ-0010 / My first CW portable operation | [amaradio.cz](https://amaradio.cz/muj-prvni-cw-portable-pota-cz-0010/), [melik.cz](https://melik.cz/posts/my-first-cw-portable-operation/) | 2025-08-27/29 | `/pribehy/ok1god/` chapter "První CW portable"; `/provoz/` (calling CQ slowly, asking for repeats, RBN, no decoder) |
+| 4 | Restoration of 1942 Vibroplex Bug, parts 1–4 | melik.cz [1](https://melik.cz/posts/vibroplex-bug-restoration-part-1/) [2](https://melik.cz/posts/vibroplex-bug-restoration-part-2/) [3](https://melik.cz/posts/vibroplex-bug-restoration-part-3/) [4](https://melik.cz/posts/vibroplex-bug-restoration-part-4/) | 2026-06-07…11 | Not used: too niche for beginners (no links from the site) |
+| 5 | External memory keypad for IC-705 / ARK-705 | [melik.cz](https://melik.cz/posts/ic-705-memory-keyboard/) | 2026-01-31 | Not used: off-topic for a beginners' CW site |
+| 6 | Satelity, BKG a legrace s pány Yagim a Udou / Satellites, BKG… | [amaradio.cz](https://amaradio.cz/satelity-bkg-a-legrace-s-pany-yagim-a-udou/), [melik.cz](https://melik.cz/posts/sattelites-bkg-and-yagi/) | 2026-10 | Only the CW intro: current progress (≈15 WPM QSO, 20–25 WPM callsigns) as the latest `/pribehy/ok1god/` update; BKG entry on `/komunita/` |
 
 Checked, but not CW: Ham radio exam process (link from FAQ to hamotazky.cz instead), One month in
 ham radio, SOTA Černá studnice, WWFF OKFF-1570, SSTV, Wavelog, IC-7300 TX mod, Ham links, Code (Petzold),
@@ -24,7 +24,7 @@ Nový web s HAM otázkami, Hra zvaná HAM RADIO.
 - Date of the first CW POTA: 27 Aug 2025 (both trip reports) vs 28 Aug 2025 ("Rok 2025").
 - QSO count: 31 CW QSOs in ~2 h (amaradio) vs "~90 min on 40 m + 8 on 20 m" (melik.cz). Consistent, but state one number.
 
-## `/muj-pribeh/` outline (Czech, adapted, not copied 1:1)
+## `/pribehy/ok1god/` outline (Czech, adapted, not copied 1:1)
 
 1. Proč telegrafie (quiet bedroom shack, brain training, portable activations, tradition)
 2. Jak jsem se učil znaky: LCWO/Koch → Morse Mania → Morse-It (tip from OK1PTR)
@@ -38,7 +38,7 @@ Nový web s HAM otázkami, Hra zvaná HAM RADIO.
 
 ## Experience notes harvested for resource entries
 
-Dated notes for `notes:` in `src/data/resources/*.yaml`. The author confirms the wording when adapting.
+Dated notes for `notes:` in `src/data/resources/<category>/*.yaml`. The author confirms the wording when adapting.
 
 | Resource | Note (paraphrase) | Date |
 |---|---|---|
@@ -61,8 +61,8 @@ Dated notes for `notes:` in `src/data/resources/*.yaml`. The author confirms the
 
 ## New resources discovered (to add as draft entries)
 
-- **Apps/web**: LCWO, morsecode.world (word trainer), MorseWalker, MorseInvaders, K9KJ CW Fans (YouTube)
+- **Apps/web**: LCWO, morsecode.world (word trainer), MorseWalker, MorseInvaders
 - **Hardware**: Putikeeg paddle, TUMD paddles, Vibroplex bug (+ VE2AGO adjustment guide, slowing arm on Printables)
 - **DIY**: PE1HVH configurable Morse code interface (paddle → phone/PC), IC-705 external keypad (own build; ON5IA inspiration)
-- **Community**: ČRK Morse courses, OK1IF blog (paddle reviews), Brass Knuckle Gang (2 m CW, KI7QCF), Reverse Beacon Network (useful for beginners: "does anyone hear me?")
+- **Community**: ČRK Morse courses, Brass Knuckle Gang (2 m CW, KI7QCF). Dropped from Komunita: OK1IF blog, K9KJ CW Fans, Reverse Beacon Network (RBN is explained in Proč telegrafie instead)
 - **Video**: K4SWL (QRPer.com) and KI7QCF YouTube channels: real CW QSOs to listen to

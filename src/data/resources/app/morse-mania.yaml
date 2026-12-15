@@ -1,0 +1,15 @@
+name: Morse Mania
+url: https://dong.digital/morsemania/
+category: app
+platforms: [ios, android]
+price: freemium
+priceNote: jednorázová platby napořád/nebo měsíční předplatné
+languages: [angličtina]
+features: [characters, words, callsigns, sending, external-key]
+summary: "Dobré do začátku na učeni znaků, později i slov a volacích značek, postrádá složitější funkce, ale je graficky čistá a dobře se ovládá"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-02
+    level: "začátečník"
+    text: "Skvělá, graficky čístá aplikace na učení znaků, používal jsem pak později i s připojeným klíčem. Používal jsem nakonec jen krátce, osobně mi víc sedla appka Morse-It."
+lastChecked: 2026-12-06

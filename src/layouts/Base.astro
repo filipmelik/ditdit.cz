@@ -9,6 +9,7 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  updated?: string;
   breadcrumbs?: { name: string; href: string }[];
   jsonLd?: Record<string, unknown>[];
 }
@@ -23,6 +24,7 @@ const props = Astro.props;
     <meta name="theme-color" content="#f7f2e7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1b1813" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <script is:inline src="/js/theme.js"></script>

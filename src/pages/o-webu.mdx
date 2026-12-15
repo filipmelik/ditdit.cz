@@ -1,26 +1,28 @@
 ---
 layout: ../layouts/Page.astro
 title: "O webu"
-description: "Kdo píše ditdit.cz, jak vybíráme zdroje, licence obsahu a jak přispět nebo se ozvat."
-updated: 2026-12-06
-draft: true
+description: "Kdo píše ditdit.cz, jak vybírám zdroje, licence a jak přispět nebo se ozvat."
+updated: 2026-12-15
 ---
 import { site } from '../data/site';
 
-ditdit.cz je rozcestník pro začínající telegrafisty. Nejde o kurz. Je to přehled metod, aplikací, hardwaru, literatury a komunity, který píše začátečník pro začátečníky.
+ditdit.cz je rozcestník pro začínající telegrafisty. Nejde o kurz, ale o přehled metod, aplikací, hardwaru, literatury a dalšího, který píší jiní začátečníci a mírně pokročilí telegrafisté, kteří nedávno sami začali.
 
-## Kdo web píše
+## Kdo web píše a jak vybírám zdroje
 
-{site.author.name}, {site.author.callsign}. Telegrafii se sám učím a na webu sdílím, co jsem vyzkoušel.
-
-## Jak vybíráme zdroje
-
-<p class="notice">Připravuje se.</p>
-
-## Kontakt a přispívání
-
-Návrhy nových zdrojů, opravy a nefunkční odkazy: <a href={`${site.repo}/issues`}>GitHub</a> nebo e-mail <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.
+{site.author.name}, {site.author.callsign}. Telegrafii jsem se nedávno sám učil a na webu sdílím, co jsem vyzkoušel já sám, nebo jiní. 
+Publikuji i příběhy ostatních začátečníků aby to nebylo jen o jednom člověku 😊.
 
 ## Licence
 
-Texty webu jsou pod licencí [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.cs): můžete je sdílet a upravovat, pokud uvedete autora a odkaz a upravené dílo zveřejníte pod stejnou licencí. Zdrojový kód webu je pod licencí MIT. Na web nepoužíváme cookies, reklamy ani měření návštěvnosti.
+Texty webu můžeš sdílet i upravovat podle licence
+[Creative Commons Uveďte původ – Zachovejte licenci 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.cs).
+Jako zdroj uveď „ditdit.cz, {site.author.name} {site.author.callsign} a přispěvatelé“ s odkazem na web.
+Zdrojový kód webu je pod licencí MIT.
+
+Fotografie a obrázky převzaté od výrobců, obchodů a jiných autorů patří jejich autorům a licence se na ně nevztahují.
+Stejně tak názvy a ochranné známky produktů.
+
+## Kontakt a přispívání
+
+Návrhy nových zdrojů, příběhů, opravy a nefunkční odkazy prosím na e-mail <a href={`mailto:${site.author.email}`}>{site.author.email}</a> nebo na <a href={`${site.repo}/issues`}>GitHub</a>.

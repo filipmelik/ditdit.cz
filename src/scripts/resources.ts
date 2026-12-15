@@ -13,8 +13,34 @@ export async function getResources(category: Category | Category[]) {
     Number(b.data.pick) - Number(a.data.pick) || a.data.name.localeCompare(b.data.name, 'cs'));
 }
 
+/** Flag shown next to a language name (decorative; the name stays as text). */
+export const languageFlags: Record<string, string> = {
+  angličtina: '🇬🇧',
+  čeština: '🇨🇿',
+  slovenština: '🇸🇰',
+  němčina: '🇩🇪',
+  francouzština: '🇫🇷',
+  italština: '🇮🇹',
+  španělština: '🇪🇸',
+  polština: '🇵🇱',
+};
+
 export const labels = {
   platform: { web: 'web', ios: 'iOS', android: 'Android', windows: 'Windows', macos: 'macOS', linux: 'Linux', device: 'zařízení', print: 'tištěná', pdf: 'PDF', ebook: 'e-kniha' },
   price: { free: 'zdarma', paid: 'placené', freemium: 'zdarma s placenými funkcemi', unknown: 'cena neověřena' },
+  feature: {
+    characters: 'učení znaků',
+    words: 'příjem slov',
+    callsigns: 'příjem volacích znaků',
+    sending: 'trénink dávání',
+    'external-key': 'připojení externího klíče',
+    qso: 'simulace spojení',
+    online: 'spojení s lidmi online',
+    game: 'hra',
+  },
   a11y: { yes: 'ano', partial: 'částečně', no: 'ne', unknown: 'neověřeno' },
 } as const;
+
+/** Czech label for a known price value; free text is shown as written. */
+export const priceLabel = (price: string) =>
+  (labels.price as Record<string, string>)[price] ?? price;

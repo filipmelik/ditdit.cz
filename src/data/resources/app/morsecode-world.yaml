@@ -1,0 +1,14 @@
+name: "morsecode.world"
+url: https://morsecode.world/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [příjem zpaměti,]
+features: [characters, words, callsigns, sending, external-key]
+summary: "Trenažér slov, písmen i simulovaných spojení, materiály pro kurzy CW Academy od CWops."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2025-02
+    text: "Dobré na trénink rozpoznávání písmen i celých slov, mnoho nastavení, ale příšerné užvatelské rozhraní."
+lastChecked: 2026-12-06

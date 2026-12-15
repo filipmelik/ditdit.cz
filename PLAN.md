@@ -14,6 +14,7 @@ Status: **phase 1 done** (skeleton, layout, tooling) — 2026-12-06. Open questi
 |---|---|
 | Primary audience | Ham radio operators / aspiring operators (not scouts) |
 | Voice | Personal, signed as Filip Melík, OK1GOD. Author's notes and endorsements plus signed notes from contributors. No blog. Existing CW-journey posts (melik.cz, guest posts on amaradio.cz) reused for "Můj příběh" and as notes |
+| Tone | Friendly, tykání (informal "ty") across the whole site: pages, resource entries, notices, issue templates. Avoid wording that assumes a male reader where it reads naturally |
 | Ratings | **Agreed**: no stars or scores. Signed, dated, contextual "experience notes" (see §4) |
 | JavaScript | Progressive enhancement only: theme switch, Morse audio player/generator, list filters. Everything readable without JS |
 | Search | **Agreed**: none. Shallow nav plus Ctrl+F; a filter on the app list only |
@@ -24,7 +25,7 @@ Status: **phase 1 done** (skeleton, layout, tooling) — 2026-12-06. Open questi
 | Contact | ok1god@ok1god.cz + GitHub issues on repo `filipmelik/ditdit.cz` (templates: "suggest a resource", "broken link") |
 | Monetisation | None, no affiliate links. Strip tracking parameters from all outbound links |
 | Languages | Czech only at launch; structure ready for a later `/sk/` translation |
-| Licence exam | Out of scope. Cross-link https://hamotazky.cz/ (exam questions) and https://hamakademie.cz/ (textbook, work in progress) from home page footer, "Začínáme", FAQ, "O webu" |
+| Licence exam | Out of scope. Cross-link https://hamotazky.cz/ (exam questions) and https://hamakademie.cz/ (textbook, work in progress) from home page footer, "Jak začít", "O webu" |
 | Advanced topics (HST, contests, QRQ) | Brief mention plus links (CWops/CW Academy, clubs), no deep content |
 | Licences | **Agreed**: code MIT, texts CC BY-SA 4.0 |
 | Visual identity | **Agreed**: "Mosaz a papír" (see §7, `mockups/index.html`) |
@@ -37,23 +38,21 @@ Flat: at most 2 levels.
 
 ```
 /                      Úvod — what CW is, why, "start here"
-/zaciname/             Suggested path: method → app → daily practice → first QSO
-/metody/               Learning methods (Koch, Farnsworth, sound-not-charts,
-                       Czech mnemonic syllables, head copy, ICR, callsign drills)
+/proc-telegrafie/      Why learn CW today (home page hero, main menu, cards)
+/jak-zacit/            Core principles; course vs self-taught vs partner (short pros/cons); no curriculum
+/kurzy/                Courses as resource cards (ČRK first, CW Academy, LICW, …)
+/pro-samouky/          Rough self-taught path: letters → words → real traffic → sending → partner → first QSO
+/pribehy/              Success stories: cards (photo from QRZ.com, callsign, name, course or self-taught, QRZ link) → each operator's article (/pribehy/<call>/)
 /aplikace/             Apps: web, iOS, Android, desktop (filterable list)
-/hardware/             Keys (straight, bug, paddles, single lever), keyers,
-                       practice oscillators, trainer devices
-/kutilske-projekty/    DIY: key→PC/phone adapters (USB HID, audio jack),
-                       radio firmware mods with CW training features
+/klice/                Key types overview: straight key, paddle, bug, sideswiper (cootie); which key for a beginner
+/hardware/             Concrete products as cards: keys, keyers, practice oscillators, trainer devices,
+                       key→PC/phone adapters, radio firmware mods with CW training features
 /literatura/           Books & free texts
 /provoz/               Operating practice: QSO structure, first QSO, RST,
                        etiquette, slow-speed practice on air
 /reference/            Morse table with audio, prosigns, CW abbreviations, Q codes
-/slovnicek/            Glossary (WPM, PARIS, QRS/QRQ, iambic A/B …)
 /komunita/             ČRK (incl. its ad-hoc courses — "watch here" links), clubs,
                        CWops/CW Academy, FISTS, SKCC, online practice partners
-/caste-otazky/         FAQ
-/muj-pribeh/           Author's CW journey (from existing blog posts)
 /o-webu/               About, selection criteria, contact, licence, how to contribute
 ```
 
@@ -116,8 +115,8 @@ more than component reuse.
   name: VBand
   url: https://…
   category: app            # app | hardware | diy | book | link | course
-  platforms: [web]
-  price: free              # free | paid | freemium + note
+  platforms: [web]        # courses: venue: "online přes Zoom" instead
+  price: free              # free | paid | freemium | unknown, or free text; + priceNote
   language: [en]
   methods: [practice-on-air, keyer]
   accessibility:           # screen-reader support: yes | partial | no | unknown
@@ -152,8 +151,8 @@ A visible "Vybráno autorem" (author's pick) marker is allowed, limited to a few
 ## 6. SEO and LLM
 
 - A unique title and description on every page, canonical URLs, Open Graph tags plus one default OG image.
-- JSON-LD: WebSite, Person, BreadcrumbList, ItemList, SoftwareApplication, Book,
-  FAQPage, DefinedTermSet.
+- JSON-LD: WebSite, Person, BreadcrumbList, ItemList, SoftwareApplication, Book.
+  (FAQPage and DefinedTermSet dropped together with the FAQ and glossary pages.)
 - `sitemap.xml`, `robots.txt` (AI crawlers allowed), visible "Aktualizováno" dates.
 - `/llms.txt` (llmstxt.org format), `/llms-full.txt`, plus a `.md` twin of each page.
 - Czech slugs without diacritics.
@@ -195,7 +194,7 @@ A visible "Vybráno autorem" (author's pick) marker is allowed, limited to a few
   - Caveats for the entry: wrong firmware or tool can brick the radio (back up calibration first);
     some "V3"-labelled units are actually v2 and unsupported; opening the radio voids the warranty;
     the rework disables external-mic PTT
-  - Place it on `/kutilske-projekty/` with a link from `/hardware/` (comparison with dedicated trainers)
+  - Place it on `/hardware/` (comparison with dedicated trainers)
 - Community: ČRK ad-hoc telegraphy courses, CWops / CW Academy
 - Existing posts on the author's CW journey: swept and mapped in `docs/content-sources.md` (author owns the texts; reuse under CC BY-SA is fine)
 
@@ -206,7 +205,7 @@ The rest is to be researched; every researched entry is marked for author review
 1. Repo skeleton, docker-compose, Astro, base layout, a11y/SEO plumbing, CI checks
 2. Visual identity: 2–3 mockups, then a pick, then design tokens
 3. Data model + seed entries + listing pages
-4. Text pages (methods, getting started, operating practice, reference, glossary, FAQ)
+4. Text pages (methods, getting started, operating practice, reference)
 5. Mini tools: Morse audio player/generator, list filters, theme switch
 6. `llms.txt`, JSON-LD, sitemap, OG image
 7. Accessibility audit (automated + VoiceOver/NVDA), performance audit
@@ -221,8 +220,8 @@ The rest is to be researched; every researched entry is marked for author review
   the rest (`deploy/nginx-ditdit.cz.conf`).
 - The Vue runtime (~77 kB, ~30 kB gzipped) loads only on pages with an island (`/reference/`).
   If that is too heavy, small tools can be rewritten as vanilla JS later.
-- Placeholder pages have `draft: true` (noindex) but are still listed in the sitemap.
-  Flip `draft` to false as pages get content, before launch.
+- Unfinished pages have `draft: true`: shown in dev, left out of production builds
+  (output, menu, sitemap, llms.txt). Remove `draft` to publish a page.
 - Checks pass: html-validate, pa11y-ci (axe + HTMLCS, WCAG 2 AA, light theme) on all 14 pages,
   lychee internal links. Text contrast is at least 5.2:1 (light) and 6.2:1 (dark).
 

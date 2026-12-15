@@ -1,0 +1,16 @@
+name: "Vail Adapter"
+url: https://vailadapter.com/
+category: hardware
+platforms: [device]
+price: "od 19,99 USD"
+priceNote: "hotový adaptér nebo stavebnice; open source, takže si ho můžeš postavit i svépomocí"
+languages: [angličtina]
+cover: { file: vail-adapter, width: 320, height: 214 }
+summary: "Malý USB adaptér, do kterého zapojíš ruční klíč, pastičku, bug nebo sideswiper (jack 3,5 mm) a připojíš ho k počítači nebo telefonu. Má vestavěný elektronický keyer (iambic A/B, Ultimatic a další) a bzučák s příposlechem bez zpoždění. Ovladače nepotřebuje, v aplikacích se tváří jako klávesnice nebo MIDI zařízení."
+goodFor: "Trénink dávání s vlastním klíčem ve webových aplikacích jako Vail, VBand nebo MorseInvaders, i bez rádia."
+warnings:
+  - "Prodává se v USA (doprava zdarma jen tam), počítej s poštovným a clem. Alternativou je postavit si ho podle návodu."
+links:
+  - label: "Zdrojové kódy, plošný spoj a 3D modely (GitHub)"
+    url: https://github.com/Vail-CW/vail-adapter
+lastChecked: 2026-12-15

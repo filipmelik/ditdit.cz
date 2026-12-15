@@ -1,17 +1,136 @@
 ---
 import ResourceCard from './ResourceCard.astro';
-import { getResources, type Resource } from '../scripts/resources';
+import { getResources, labels, type Resource } from '../scripts/resources';
 import { site } from '../data/site';
 
 type Category = Resource['data']['category'];
-interface Props { category: Category | Category[]; headingLevel?: 2 | 3 }
-const { category, headingLevel = 2 } = Astro.props;
+interface Props {
+  category: Category | Category[];
+  headingLevel?: 2 | 3;
+  newTab?: boolean;
+  /** Show platform and feature filters (needs JavaScript; without it the full list stays visible). */
+  filter?: boolean;
+}
+const { category, headingLevel = 2, newTab = false, filter = false } = Astro.props;
 const items = await getResources(category);
+
+// Offer only options that at least one item has, in a fixed order.
+type Platform = keyof typeof labels.platform;
+type Feature = keyof typeof labels.feature;
+const filterPlatforms = (['web', 'ios', 'android'] as Platform[])
+  .filter((p) => items.some((r) => r.data.platforms.includes(p)));
+const filterFeatures = (Object.keys(labels.feature) as Feature[])
+  .filter((f) => items.some((r) => r.data.features.includes(f)));
+const showFilter = filter && items.length > 1 && (filterPlatforms.length > 1 || filterFeatures.length > 0);
 ---
 {items.length > 0 ? (
-  <div class="resource-list">
-    {items.map((r) => <ResourceCard resource={r} headingLevel={headingLevel} />)}
+  <div class="resource-list" data-filterable={showFilter ? 'true' : undefined}>
+    {showFilter && (
+      <div class="filters" role="group" aria-label="Filtr" hidden data-filters>
+        {filterPlatforms.length > 1 && (
+          <fieldset>
+            <legend>Platforma</legend>
+            <div class="opts">
+              {filterPlatforms.map((p) => (
+                <label><input type="checkbox" name="platform" value={p} /> {labels.platform[p]}</label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        {filterFeatures.length > 0 && (
+          <fieldset>
+            <legend>Umí</legend>
+            <div class="opts">
+              {filterFeatures.map((f) => (
+                <label><input type="checkbox" name="feature" value={f} /> {labels.feature[f]}</label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <div class="bar">
+          <p class="count" aria-live="polite" data-count></p>
+          <button type="button" class="reset" data-reset>Zrušit filtr</button>
+        </div>
+      </div>
+    )}
+    {items.map((r) => <ResourceCard resource={r} headingLevel={headingLevel} newTab={newTab} />)}
+    {showFilter && <p class="notice" hidden data-empty>Tomu nic neodpovídá. Zkus některé volby vypnout.</p>}
   </div>
 ) : (
-  <p class="notice">Seznam se připravuje. Znáte něco, co sem patří? <a href={`${site.repo}/issues/new`}>Navrhněte to na GitHubu</a> nebo napište na <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.</p>
+  <p class="notice">Seznam se připravuje. Znáš něco, co sem patří? <a href={`${site.repo}/issues/new`}>Navrhni to na GitHubu</a> nebo napiš na <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.</p>
 )}
+
+<script>
+  // Progressive enhancement: the filter is hidden until this runs, so without JS every card stays visible.
+  // Platforms: any of the ticked ones. Features: all of the ticked ones.
+  // The state lives in the URL, so other pages can link to a prefilled filter:
+  //   /aplikace/?platform=ios&feature=characters&feature=sending   (or feature=characters,sending)
+  for (const root of document.querySelectorAll<HTMLElement>('[data-filterable]')) {
+    const form = root.querySelector<HTMLElement>('[data-filters]');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    if (!form || !count || !empty) continue;
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const ticked = (name: string) =>
+      [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
+
+    const update = () => {
+      const platforms = ticked('platform');
+      const features = ticked('feature');
+      let shown = 0;
+      for (const card of cards) {
+        const has = (attr: string) => (card.dataset[attr] ?? '').split(' ');
+        const ok = (platforms.length === 0 || platforms.some((p) => has('platforms').includes(p)))
+          && features.every((f) => has('features').includes(f));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      const active = platforms.length + features.length > 0;
+      count.textContent = active ? `Zobrazeno ${shown} z ${cards.length}` : `Všech ${cards.length}`;
+      empty.hidden = shown > 0;
+    };
+
+    // Tick the options named in the URL; unknown values are ignored.
+    const params = new URLSearchParams(location.search);
+    for (const name of ['platform', 'feature']) {
+      const wanted = params.getAll(name).flatMap((v) => v.split(','));
+      for (const input of form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)) {
+        input.checked = wanted.includes(input.value);
+      }
+    }
+
+    // Keep the URL in step with the filter, without adding history entries.
+    const syncUrl = () => {
+      const url = new URL(location.href);
+      for (const name of ['platform', 'feature']) {
+        url.searchParams.delete(name);
+        for (const v of ticked(name)) url.searchParams.append(name, v);
+      }
+      history.replaceState(history.state, '', url);
+    };
+
+    form.addEventListener('change', () => { update(); syncUrl(); });
+    form.querySelector('[data-reset]')?.addEventListener('click', () => {
+      for (const input of form.querySelectorAll<HTMLInputElement>('input:checked')) input.checked = false;
+      update();
+      syncUrl();
+    });
+    update();
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .resource-list { margin-top: 2rem; }
+  .filters { margin: 0 0 1.5rem; padding: .85rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--bar); }
+  fieldset { border: 0; margin: 0 0 .7rem; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: .35rem; font-weight: 700; font-size: .95rem; }
+  .opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .opts label { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; border-radius: 999px; background: var(--chip); font-size: .9rem; cursor: pointer; }
+  .opts label:has(:checked) { outline: 2px solid var(--accent); }
+  .opts input { margin: 0; accent-color: var(--accent); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+  .count { margin: 0; font-size: .9rem; color: var(--muted); }
+  .reset { font: inherit; font-size: .9rem; padding: .25rem .8rem; border-radius: var(--radius); border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .reset:hover { border-color: var(--accent); }
+</style>

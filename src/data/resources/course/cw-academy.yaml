@@ -1,0 +1,11 @@
+name: "CW Academy (CWops)"
+url: https://cwops.org/cw-academy/
+category: course
+venue: online přes Zoom
+price: free
+languages: [angličtina, němčina]
+summary: "Kurzy telegrafie klubu CWops vedené dobrovolnými lektory. Úrovně od úplných začátečníků po pokročilé, výuka probíhá online přes Zoom. Běží několikrát do roka a je potřeba se přihlásit dopředu."
+links:
+  - label: "Registrace na cwa.cwops.org"
+    url: https://cwa.cwops.org/
+lastChecked: 2026-12-10

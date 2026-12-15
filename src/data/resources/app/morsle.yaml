@@ -1,0 +1,12 @@
+name: Morsle
+url: https://morsle.fun/
+category: app
+platforms: [web]
+price: free
+features: [words, callsigns, game]
+summary: "Denní slovní hádanka s možností trénovat i volací značky"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "Každý den jsem dával hádanku a pak trénoval volací znaky na hard mode. Krátké, zábavné a dá se to dělat pravidelně."
+lastChecked: 2026-12-06

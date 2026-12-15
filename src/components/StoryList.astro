@@ -1,0 +1,16 @@
+---
+import StoryCard from './StoryCard.astro';
+import { getStories } from '../scripts/stories';
+import { site } from '../data/site';
+
+interface Props { headingLevel?: 2 | 3 }
+const { headingLevel = 2 } = Astro.props;
+const items = await getStories();
+---
+{items.length > 0 ? (
+  <div class="story-list">
+    {items.map((s) => <StoryCard story={s} headingLevel={headingLevel} />)}
+  </div>
+) : (
+  <p class="notice">Příběhy se připravují. Chceš se podělit o ten svůj? Napiš na <a href={`mailto:${site.author.email}`}>{site.author.email}</a>.</p>
+)}

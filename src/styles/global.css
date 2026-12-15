@@ -45,11 +45,18 @@ h2 { font-size: 1.45rem; }
 h3 { font-size: 1.15rem; }
 
 p, ul, ol, dl, table, figure, blockquote { margin: 0 0 1rem; }
+.photo { margin: 1.5rem 0; }
+.photo img { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.photo.portrait { max-width: 22rem; }  /* upright photos: don't stretch to full text width */
+.photo.small { max-width: 24rem; }  /* small source images: don't upscale */
+.photo.portrait, .photo.small { margin-inline: auto; }  /* narrower than the text: center them */
+.photo figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 
 code, kbd, samp { font-family: var(--font-mono); font-size: .95em; }
 
 .wrap { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--space); }
 .prose { max-width: var(--measure); }
+.btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.25rem; }
 
 .sr-only {
   position: absolute !important;
@@ -100,7 +107,7 @@ th[scope="row"] { font-size: 1.1rem; color: var(--text); width: 4rem; }
 }
 
 @media print {
-  .site-header nav, .theme-toggle, .skip-link, .site-footer nav { display: none !important; }
+  .site-header nav, .theme-menu, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   a { color: #000; }
 }

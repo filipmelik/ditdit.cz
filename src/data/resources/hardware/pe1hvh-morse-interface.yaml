@@ -1,0 +1,15 @@
+name: "Konfigurovatelný Morse interface (PE1HVH)"
+url: https://github.com/pe1hvh/configurable_morse_code_interface
+category: hardware
+platforms: [device]
+price: free
+priceNote: open source, díly za pár set Kč
+languages: [angličtina]
+cover: { file: pe1hvh-morse-interface, width: 262, height: 320 }
+summary: "Adaptér, kterým připojíš pastičku nebo klíč k telefonu či počítači."
+goodFor: "Trénink dávání s vlastní pastičkou ve webových a mobilních aplikacích (VBand, MorseInvaders, Morse-It…)."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "Postavil jsem si ho, abych mohl s pastičkou trénovat v telefonu."
+lastChecked: 2026-12-06

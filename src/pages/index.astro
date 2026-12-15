@@ -2,24 +2,24 @@
 import Base from '../layouts/Base.astro';
 import { nav, site } from '../data/site';
 ---
-<Base title="Morseovka pro radioamatéry" description={site.description}>
+<Base title="Průvodce světem CW pro telegrafisty – začátečníky" description={site.description}>
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Morseovka pro radioamatéry. Rozcestník pro začátečníky.</h1>
+      <h1 id="hero-title">Průvodce světem CW pro telegrafisty – začátečníky</h1>
       <p class="lead">
-        Přehled metod, aplikací, klíčů a literatury pro učení telegrafie. Píše ho začátečník
-        pro začátečníky. Nejde o kurz, jen o upřímný průvodce tím, co existuje.
+        Přehled metod, nástrojů, aplikací, literatury a dalších pomůcek pro učení vznešeného umění telegrafie ♥️ <br>
+        Píší ho mírně pokročilí telegrafisté, kteří byli nedávno sami ještě začátečníky.
       </p>
       <p class="btns">
-        <a class="btn btn-primary" href="/zaciname/">Kde začít</a>
-        <a class="btn btn-secondary" href="/aplikace/">Přehled aplikací</a>
+        <a class="btn btn-secondary" href="/proc-telegrafie/">Proč se učit telegrafii?</a>
+        <a class="btn btn-primary" href="/jak-zacit/">Chci začít!</a>
       </p>
     </section>
 
     <div class="dots-divider" aria-hidden="true"><i></i><i></i></div>
 
     <section aria-labelledby="sections-title">
-      <h2 id="sections-title">Co na webu najdete</h2>
+      <h2 id="sections-title">Co na webu najdeš</h2>
       <ul class="sections">
         {nav.map((item) => (
           <li>
@@ -35,7 +35,6 @@ import { nav, site } from '../data/site';
 <style>
   .hero { padding: 2.5rem 0 .5rem; max-width: 46rem; }
   .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
-  .btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.25rem; }
   .sections { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
   .sections li { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: .9rem 1rem; }
   .sections a { font-weight: 700; font-size: 1.1rem; }

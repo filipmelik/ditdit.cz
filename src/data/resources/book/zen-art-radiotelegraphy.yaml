@@ -1,0 +1,14 @@
+name: "Zen and the Art of Radiotelegraphy"
+url: https://www.amazon.de/dp/B0F24TBGKY
+category: book
+platforms: [pdf, print]
+price: free
+priceNote: "PDF zdarma (licence CC BY-ND), tištěná kniha a e-kniha placené"
+languages: [angličtina]
+cover: { file: zen-art-radiotelegraphy, width: 200, height: 299 }
+summary: "Útlá kniha Carla Consoliho, IK0YGJ, o telegrafii jako o jazyce. Radí neučit se znaky přes tabulky a pomůcky, ale rovnou podle zvuku, poslouchat celá slova a přijímat bez psaní. Hodně prostoru věnuje tomu, jak se k učení postavit: trpělivosti, pravidelnosti a radosti z provozu."
+goodFor: "Začátečníky, kteří hledají motivaci a správný přístup k učení. Přečteš ji za večer."
+links:
+  - label: "PDF zdarma na webu autora (anglicky, německy, francouzsky, italsky)"
+    url: https://www.qsl.net/ik0ygj/enu/
+lastChecked: 2026-12-06

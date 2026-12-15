@@ -14,6 +14,8 @@ interface Props {
 const { title, description, updated, draft } = Astro.props.frontmatter;
 const path = Astro.url.pathname;
 const updatedDate = updated ? new Date(updated) : null;
+// YAML may parse an unquoted date into a Date object; always pass on YYYY-MM-DD.
+const updatedIso = updatedDate ? updatedDate.toISOString().slice(0, 10) : undefined;
 
 // Breadcrumbs follow the URL: /pribehy/ok1god/ → Úvod · Příběhy · Můj příběh.
 // Parent sections take their name from the main menu; a parent missing there is skipped.
@@ -25,7 +27,7 @@ const parents = segments.slice(0, -1).flatMap((_, i) => {
 });
 const crumbs = [...parents, { name: title, href: path }];
 ---
-<Base title={title} description={description} noindex={draft} breadcrumbs={crumbs}>
+<Base title={title} description={description} noindex={draft} updated={updatedIso} breadcrumbs={crumbs}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Drobečková navigace">
       <ol>
@@ -39,7 +41,7 @@ const crumbs = [...parents, { name: title, href: path }];
       <slot />
       {updatedDate && (
         <p class="updated">
-          Aktualizováno <time datetime={updated}>{updatedDate.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+          Aktualizováno <time datetime={updatedIso}>{updatedDate.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
         </p>
       )}
     </article>

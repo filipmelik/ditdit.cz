@@ -19,7 +19,10 @@ docker compose run --rm links     # internal link check on ./dist
 ## Content
 
 - Pages: `src/pages/*.mdx` (frontmatter: `title`, `description`, `updated`, `draft`).
-- Resources: one YAML file per item in `src/data/resources/`; schema in
+  A page with `draft: true` is visible in dev only: production builds leave it out of the
+  output, menu, sitemap and `llms.txt` (see `src/scripts/pages.mjs`). The link check fails
+  if a published page still links to a draft one.
+- Resources: one YAML file per item in `src/data/resources/<category>/` (e.g. `app/lcwo.yaml`); schema in
   `src/content.config.ts`. `draft: true` entries show only in dev.
 - Components for MDX: `MorseCode`, `Audio`, `YouTube` (click-to-load,
   youtube-nocookie), `MorsePlayer` (Vue island, `client:visible`).

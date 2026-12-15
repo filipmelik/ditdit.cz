@@ -1,0 +1,14 @@
+name: MorseInvaders
+url: https://morseinvaders.com/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina]
+features: [words, sending, game] 
+summary: "Dobrá hra pro trénink příjmu slov a i vysílání"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "~15 WPM"
+    text: "Hraju RX i TX mód s klíčem připojeným přes USB interface."
+lastChecked: 2026-12-06

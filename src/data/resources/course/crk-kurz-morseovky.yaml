@@ -1,0 +1,11 @@
+name: "Kurzy morseovky Českého radioklubu"
+url: https://ceskyradioklub.cz/
+category: course
+venue: Praha, v sídle ČRK
+price: pro členy ČRK 800 Kč, ostatní 1600 Kč
+languages: [čeština]
+summary: "Český radioklub příležitostně pořádá kurzy telegrafie. Termíny nejsou vypisovány pravidelně, sleduj stránku kurzů ČRK."
+links:
+  - label: "Kurz 13. 1. 2027 – 28. 4. 2027"
+    url: https://ceskyradioklub.cz/aktuality/novy-kurz-telegrafie
+lastChecked: 2026-12-06

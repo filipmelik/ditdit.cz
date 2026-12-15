@@ -1,0 +1,8 @@
+callsign: OK1GOD
+name: Filip
+article: /pribehy/ok1god/
+teaser: "Od LCWO a aplikací v telefonu k prvnímu spojení o obědové pauze, ze kterého rozuměl tak jednomu procentu. Dnes aktivuje parky převážně telegrafií rychlostí kolem 20WPM."
+firstQso: 2025-02
+order: 3
+learned: self
+photo: { file: ok1god, width: 250, height: 250 }  # from QRZ.com

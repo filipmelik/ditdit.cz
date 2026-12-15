@@ -1,0 +1,12 @@
+name: "Brass Knuckle Gang (BKG)"
+url: https://www.bkg.club/
+category: community
+platforms: [web]
+price: free
+languages: [angličtina]
+summary: "Klub telegrafistů na pásmu 2 m, který založil Forrest KI7QCF. Členem se staneš spojením s členem v CW na 2 m nebo přes satelit."
+links:
+  - label: "Forrest KI7QCF na YouTube"
+    url: https://www.youtube.com/@utahforrest
+lastChecked: 2026-12-06
+draft: true

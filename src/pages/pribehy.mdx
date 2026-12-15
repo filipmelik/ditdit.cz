@@ -1,0 +1,16 @@
+---
+layout: ../layouts/Page.astro
+title: "Příběhy začínajících telegrafistů"
+description: "Skuteční radioamatéři popisují, jak se naučili telegrafii a jak proběhlo jejich první telegrafní spojení."
+updated: 2026-12-11
+---
+import StoryList from '../components/StoryList.astro';
+import { site } from '../data/site';
+
+Každý z nás začínal od nuly. Tady najdeš příběhy operátorů, kteří telegrafii zvládli a udělali
+své první spojení: jak se učili, co jim pomohlo a na čem se zasekli. Doufáme, že tě inspirují.
+
+<StoryList />
+
+Máš za sebou první telegrafní spojení a chceš se podělit o svůj příběh? Chceme ho! Napiš na
+<a href={`mailto:${site.author.email}`}>{site.author.email}</a>.

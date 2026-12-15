@@ -1,0 +1,14 @@
+name: MorseWalker
+url: https://morsewalker.com/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [POTA]
+features: [callsigns, qso]
+summary: "Super trénink pro aktivátorská (nejen POTA) QSO"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "Zkoušel jsem režim POTA. Protože venkovní aktivace jsou jeden z hlavních důvodů, proč jsem se začal učit CW, bavilo mě to. Po pár dnech mě to ale omrzelo, protože v tom bylo moc omáčky kolem a málo samotného čtení. Nicméně i tak velmi dobré pro natrénování struktury aktivátorského QSO."
+lastChecked: 2026-12-06

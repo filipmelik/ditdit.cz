@@ -1,16 +1,23 @@
 ---
-// Privacy-friendly YouTube embed: nothing is loaded from Google until the
-// visitor clicks. Without JS it is a plain link to the video.
+// Click-to-load YouTube embed. Only the thumbnail comes from YouTube's image
+// server (no cookies, no referrer); the player loads from youtube-nocookie.com
+// after a click. Without JS it is a plain link to the video.
 interface Props { id: string; title: string; start?: number }
 const { id, title, start } = Astro.props;
 const watch = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
 ---
 <figure class="yt" data-yt-id={id} data-yt-start={start ?? ''} data-yt-title={title}>
-  <a class="yt-link" href={watch}>
-    <span class="yt-play" aria-hidden="true">▶</span>
+  <div class="yt-frame">
+    <a class="yt-link" href={watch}>
+      <img class="yt-thumb" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      <span class="yt-play" aria-hidden="true">▶</span>
+      <span class="sr-only">Přehrát video: {title}</span>
+    </a>
+  </div>
+  <figcaption>
     <span class="yt-title">{title}</span>
     <span class="yt-hint">Video na YouTube. Přehrávač se načte až po kliknutí.</span>
-  </a>
+  </figcaption>
 </figure>
 
 <script>
@@ -28,16 +35,30 @@ const watch = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : '
       iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
       iframe.allowFullscreen = true;
       link.replaceWith(iframe);
+      fig.querySelector('.yt-hint')?.remove();
       iframe.focus();
     });
   });
 </script>
 
 <style>
-  .yt { margin: 0 0 1.25rem; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--bar); border: 1px solid var(--line); }
-  .yt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; height: 100%; padding: 1rem; text-align: center; color: var(--text); text-decoration: none; }
-  .yt-play { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; }
+  .yt { margin: 1.5rem 0; }
+  .yt-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .yt-link { position: relative; display: block; height: 100%; }
+  /* hqdefault is 4:3 with black bars; cover crops it to 16:9. */
+  .yt-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+  .yt-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%;
+    background: var(--btn-bg); color: var(--on-accent); font-size: 1.5rem;
+    box-shadow: 0 4px 18px rgb(0 0 0 / .45); transition: transform .2s ease;
+  }
+  .yt-link:hover .yt-play, .yt-link:focus-visible .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+  .yt-link:hover .yt-thumb { transform: scale(1.02); }
+  .yt-link:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .yt figcaption { margin-top: .4rem; display: flex; flex-direction: column; gap: .1rem; }
   .yt-title { font-weight: 700; }
-  .yt-hint { font-size: .85rem; color: var(--muted); }
+  .yt-hint { color: var(--muted); font-size: .9rem; }
   .yt :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  @media (prefers-reduced-motion: reduce) { .yt-thumb, .yt-play { transition: none; } }
 </style>

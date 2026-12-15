@@ -1,0 +1,10 @@
+name: "The CW Way of Life"
+url: https://www.amazon.de/dp/B0BXNBDJRS
+category: book
+platforms: [print]
+price: paid
+languages: [angličtina]
+cover: { file: cw-way-of-life, width: 200, height: 300 }
+summary: "Kniha Chrise Rutkowského, NW6V, z roku 2023, kterou vydává britská RSGB (224 stran). Zabývá se teorií telegrafie i tím, jak se ji člověk učí a proč u ní vydrží, popisuje techniku dávání ručním klíčem a obsahuje i cvičebnici pro zlepšování dovedností."
+goodFor: "Kdo už základy zvládá a chce se v telegrafii zlepšovat a pochopit ji do hloubky."
+lastChecked: 2026-12-06

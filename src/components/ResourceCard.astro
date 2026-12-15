@@ -1,31 +1,50 @@
 ---
 import type { Resource } from '../scripts/resources';
-import { labels } from '../scripts/resources';
+import { labels, languageFlags, priceLabel } from '../scripts/resources';
 
-interface Props { resource: Resource; headingLevel?: 2 | 3 }
-const { resource, headingLevel = 3 } = Astro.props;
+interface Props { resource: Resource; headingLevel?: 2 | 3; newTab?: boolean }
+const { resource, headingLevel = 3, newTab = false } = Astro.props;
+// Opt-in: open external links in a new tab (announced to screen readers).
+const ext = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 const d = resource.data;
 const H = `h${headingLevel}`;
+// Screen reader support pill and note: hidden for courses, apps, books and hardware.
+const showA11y = !['course', 'app', 'book', 'hardware'].includes(d.category);
 const month = (ym: string) => {
   const [y, m] = ym.split('-');
   return `${Number(m)}/${y}`;
 };
 ---
-<article class="card" id={resource.id} aria-labelledby={`${resource.id}-name`}>
+<article class="card" id={resource.id} aria-labelledby={`${resource.id}-name`}
+  data-platforms={d.platforms.join(' ')} data-features={d.features.join(' ')}>
+  {d.cover && (
+    <picture class:list={["cover", { device: d.category === 'hardware' }]}>
+      <source type="image/avif" srcset={`/images/covers/${d.cover.file}.avif`} />
+      <img src={`/images/covers/${d.cover.file}.jpg`} width={d.cover.width} height={d.cover.height} alt="" loading="lazy" decoding="async" />
+    </picture>
+  )}
   {d.pick && <p class="pick">Vybráno autorem</p>}
   {d.draft && <p class="draft">Koncept – nezveřejní se</p>}
   <H class="name" id={`${resource.id}-name`}>
-    <a href={d.url}>{d.name}</a>
+    <a href={d.url} {...ext}>{d.name}{newTab && <span class="sr-only"> (otevře se v novém panelu)</span>}</a>
   </H>
   <ul class="tags" aria-label="Vlastnosti">
+    {d.venue && <li>místo konání: {d.venue}</li>}
     {d.platforms.map((p) => <li>{labels.platform[p]}</li>)}
-    <li>{labels.price[d.price]}{d.priceNote && ` (${d.priceNote})`}</li>
-    {d.languages.length > 0 && <li>jazyk: {d.languages.join(', ')}</li>}
+    <li>{priceLabel(d.price)}{d.priceNote && ` (${d.priceNote})`}</li>
+    {d.languages.length > 0 && (
+      <li>jazyk: {d.languages.map((l, i) => (
+        <>{i > 0 && ', '}{languageFlags[l] && <span aria-hidden="true">{languageFlags[l]} </span>}{l}</>
+      ))}</li>
+    )}
     {d.methods.map((m) => <li>{m}</li>)}
-    <li class="a11y">čtečka obrazovky: {labels.a11y[d.accessibility.status]}</li>
+    {showA11y && <li class="a11y">čtečka obrazovky: {labels.a11y[d.accessibility.status]}</li>}
   </ul>
+  {d.features.length > 0 && (
+    <p class="features"><strong>Umí:</strong> {d.features.map((f) => labels.feature[f]).join(', ')}</p>
+  )}
   <p>{d.summary}</p>
-  {d.accessibility.note && <p class="a11y-note"><strong>Přístupnost:</strong> {d.accessibility.note}</p>}
+  {showA11y && d.accessibility.note && <p class="a11y-note"><strong>Přístupnost:</strong> {d.accessibility.note}</p>}
   {(d.goodFor || d.lessGoodFor) && (
     <dl class="fit">
       {d.goodFor && <div><dt>Hodí se pro</dt><dd>{d.goodFor}</dd></div>}
@@ -39,7 +58,7 @@ const month = (ym: string) => {
     </div>
   )}
   {d.links.length > 0 && (
-    <ul class="links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+    <ul class="links">{d.links.map((l) => <li><a href={l.url} {...ext}>{l.label}{newTab && <span class="sr-only"> (otevře se v novém panelu)</span>}</a></li>)}</ul>
   )}
   {d.notes.map((n) => (
     <blockquote class="note">
@@ -53,6 +72,14 @@ const month = (ym: string) => {
 <style>
   .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.15rem; margin: 0 0 1.25rem; }
   .card > :last-child { margin-bottom: 0; }
+  .card::after { content: ""; display: table; clear: both; }
+  .cover { float: right; width: 6rem; margin: 0 0 .75rem 1rem; }
+  .cover img { display: block; width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--line); box-shadow: 0 2px 6px rgb(0 0 0 / .18); }
+  @media (max-width: 30rem) { .cover { width: 4.5rem; } }
+  /* Device photos vary in shape: show them in a square white tile. */
+  .cover.device { width: 8rem; }
+  .cover.device img { aspect-ratio: 1; object-fit: contain; background: #fff; box-shadow: none; }
+  @media (max-width: 30rem) { .cover.device { width: 5.5rem; } }
   .pick, .draft { margin: 0 0 .2rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-text); }
   .draft { color: #b3261e; }
   .name { margin: 0 0 .3rem; font-size: 1.15rem; }
@@ -60,6 +87,8 @@ const month = (ym: string) => {
   .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .4rem 0 .7rem; padding: 0; }
   .tags li { font-size: .82rem; padding: .1rem .55rem; border-radius: 999px; background: var(--chip); }
   .tags .a11y { outline: 1px solid var(--accent); }
+  .features { margin: -.3rem 0 .7rem; font-size: .9rem; color: var(--muted); }
+  .features strong { color: var(--text); }
   .fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem 1rem; font-size: .95rem; }
   .fit dt { font-weight: 700; }
   .fit dd { margin: 0; color: var(--muted); }

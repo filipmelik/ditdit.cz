@@ -1,0 +1,15 @@
+name: LCWO – Learn CW Online
+url: https://lcwo.net/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina, čeština]
+methods: [Koch]
+features: [characters, words, callsigns]
+summary: "Dnes už klasický web pro začátečníky. Jeden z mála webů s českým překladem, zastaralé uživatelské rozhraní. Nepoužitené na mobilu."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "úplný začátek"
+    text: "Úplně první nástroj co jsem zkusil. Začínal jsem tu Kochovou metodou, znaky na 25 WPM s rozestupy na 15 WPM. Nevydržel jsem to používat, protože na mobilu to vypadá šíleně - zapínat počítač se mi na těch pár minut tréninku denně večer nechtělo, takže jsem později přešel na mobilní aplikace."
+lastChecked: 2026-12-06

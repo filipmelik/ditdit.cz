@@ -1,0 +1,19 @@
+name: "Morserino-32 (M32 Pocket)"
+url: https://www.morserino.info/
+category: hardware
+platforms: [device]
+price: "80 USD"
+priceNote: "M32 Pocket, hotový a otestovaný, bez baterie"
+languages: [angličtina, němčina]
+methods: [Kochova metoda, Farnsworth, echo trenažér]
+cover: { file: morserino-32, width: 320, height: 254 }
+summary: "Kapesní telegrafní „švýcarský nůž“ od rakouského radioamatéra Williho, OE1WKL. Je to trenažér (Kochova metoda včetně pořadí znaků CW Academy a LICW, náhodné skupiny, volací znaky, slova, echo trenažér), elektronický keyer s pamětmi, dekodér z klíče i z audia rádia a přes WiFi s ním můžeš navázat spojení s jiným Morserinem. Má barevný displej a dotykovou pastičku, připojíš k němu ale i vlastní klíč. Firmware je open source."
+goodFor: "Učení i trénink kdekoli bez počítače a telefonu: od prvních znaků až po dávání s vlastním klíčem."
+warnings:
+  - "Baterii (Li-ion velikosti 14500) si musíš koupit zvlášť, výrobce ji do zahraničí neposílá."
+links:
+  - label: "Koupit u QRP Labs"
+    url: https://shop.qrp-labs.com/morserino
+  - label: "Firmware a návod (GitHub)"
+    url: https://github.com/oe1wkl/Morserino-32
+lastChecked: 2026-12-15

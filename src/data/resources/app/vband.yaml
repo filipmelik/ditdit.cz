@@ -1,0 +1,14 @@
+# Seed entry from the author's list. Facts to be verified before publishing.
+name: VBand
+url: https://hamradio.solutions/vband/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina]
+features: [sending, external-key, online]
+summary: "Online místnosti pro trénink QSO s reálnými lidmi na druhé straně."
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    text: "Zezačátku jsem v něm trénoval dávání - zábavnejší než trénovat s robotem."
+lastChecked: 2026-12-06

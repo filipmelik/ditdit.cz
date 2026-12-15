@@ -1,0 +1,15 @@
+name: "The Art and Skill of Radio-Telegraphy"
+url: https://www.lulu.com/shop/william-pierpont/the-art-and-skill-of-radio-telegraphy/paperback/product-20671748.html
+category: book
+platforms: [pdf, print]
+price: free
+priceNote: tisk na objednávku za cenu tisku
+languages: [angličtina]
+cover: { file: art-skill-radiotelegraphy, width: 200, height: 259 }
+summary: "Klasická kniha Williama Pierponta, N0HFF, o tom, jak se telegrafie učit i jak ji dělat dobře. Vysvětluje, proč se znaky učit jako zvuky, a ne jako tečky a čárky, jak se dostat k vyšším rychlostem a k příjmu z hlavy, jak správně dávat různými klíči, a přidává i kus historie a zkušeností známých telegrafistů."
+goodFor: "Kdo chce pochopit, jak se telegrafie učí, a mít po ruce poctivou příručku na roky dopředu."
+lessGoodFor: "Rychlý start: je to obsáhlá kniha k čtení, ne cvičebnice."
+links:
+  - label: "Volně dostupné PDF (Internet Archive)"
+    url: https://archive.org/details/art-and-skill-of-radio-telegraphy
+lastChecked: 2026-12-06

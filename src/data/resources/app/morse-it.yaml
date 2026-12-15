@@ -1,0 +1,15 @@
+name: Morse-It
+url: https://apps.apple.com/cz/app/morse-it/id284942940?l=cs
+category: app
+platforms: [ios]
+price: freemium
+features: [characters, words, callsigns, sending, external-key]
+languages: [angličtina]
+methods: [Koch]
+summary: "Mnoho výukových funkcí, trochu horší uživatelské rozhraní. Obsahuje i funkce pro účastníky kurzu CWops CW Academy"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-01
+    level: "začátečník"
+    text: "Doporučil mi ji Petr OK1PTR. Z aplikací jsem ji používal asi nejvíc – na učení znaků i na dávání s klíčem."
+lastChecked: 2026-12-06

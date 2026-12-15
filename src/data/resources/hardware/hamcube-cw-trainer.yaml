@@ -1,0 +1,16 @@
+name: "HAMCUBE CW Trainer („CW Pokemon“), Mini a Pro"
+url: https://www.hgeek.com/products/hamgeek-hamcube-pro-ham-cw-trainer-morse-code-trainer-w-2-8-screen-supports-english-and-chinese-decoding
+category: hardware
+platforms: [device]
+price: paid
+priceNote: "cena se liší podle verze, obchodu a toho, jestli je v balení i pastička; běžně k sehnání třeba na AliExpressu"
+languages: [angličtina]
+methods: [Kochova metoda, cvičný bzučák]
+cover: { file: hamcube-cw-trainer, width: 214, height: 320 }
+summary: "Kapesní trenažér telegrafie s barevným displejem 2,8\" a vestavěnou baterií (nabíjení přes USB-C). Má 8 tréninkových režimů včetně 40 lekcí Kochovou metodou, nácvik příjmu i dávání a hry. Připojíš k němu ruční klíč nebo pastičku (jack 3,5 mm), uloží 8 vlastních zpráv po 60 znacích a umí exportovat log ve formátu ADI. Verze Mini (88 × 58 × 17 mm, 163 g) má základní funkce, větší Pro (88 × 58 × 22 mm, 193 g) navíc dekóduje telegrafii z audia rádia (DSP, kolem 600 Hz)."
+goodFor: "Učení a trénink kdekoli bez počítače a telefonu, včetně dávání s vlastním klíčem."
+lessGoodFor: "Kdo už má telefon nebo počítač s aplikacemi a adaptérem pro klíč, stejné tréninky má zdarma."
+links:
+  - label: "Návod k verzím Pro a Mini (manuals.plus)"
+    url: https://manuals.plus/ae/1005003131285980
+lastChecked: 2026-12-15

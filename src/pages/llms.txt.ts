@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, nav, footerNav } from '../data/site';
+import { site, nav } from '../data/site';
 
 // llms.txt (https://llmstxt.org): a Markdown overview for language models.
 export const GET: APIRoute = () => {
@@ -19,7 +19,6 @@ export const GET: APIRoute = () => {
     '',
     '## Další',
     '',
-    ...footerNav.map(link),
     ...site.related.map((r) => `- [${r.name}](${r.url}): ${r.description}`),
     '',
   ].join('\n');

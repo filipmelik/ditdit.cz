@@ -1,15 +1,10 @@
 ---
-import { site, footerNav } from '../data/site';
+import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap cols">
-    <nav aria-label="Další stránky">
-      <ul>
-        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </nav>
-    <section aria-labelledby="related-heading">
+    <section class="related" aria-labelledby="related-heading">
       <h2 id="related-heading">Související weby</h2>
       <ul>
         {site.related.map((r) => <li><a href={r.url}>{r.name}</a> – {r.description}</li>)}
@@ -17,13 +12,12 @@ const year = new Date().getFullYear();
     </section>
     <div class="meta">
       <p>
-        Píše {site.author.name}, {site.author.callsign}.
-        Kontakt: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>,
-        návrhy přes <a href={`${site.repo}/issues`}>GitHub</a>.
+        Píše {site.author.name}, {site.author.callsign} a přispěvatelé.
+        Bez reklam, bez cookies, bez měření.
       </p>
       <p>
-        Texty: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" rel="license">CC BY-SA 4.0</a>,
-        kód: <a href={`${site.repo}/blob/main/LICENSE`}>MIT</a>. Bez reklam, bez cookies, bez měření. © {year}
+        Kontakt: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>,
+        návrhy přes <a href={`${site.repo}/issues`}>GitHub</a>. © {year}
       </p>
     </div>
   </div>
@@ -35,6 +29,13 @@ const year = new Date().getFullYear();
   h2 { font-size: 1rem; margin: 0 0 .4rem; color: var(--text); }
   ul { list-style: none; padding: 0; margin: 0; }
   li { margin-bottom: .25rem; }
+  .related { grid-column: 1 / -1; }
+  /* Related sites side by side; stacked on narrow screens. */
+  .related ul { display: flex; flex-wrap: wrap; gap: .3rem 2.5rem; }
+  .related li { margin: 0; }
+  @media (max-width: 40rem) {
+    .related ul { flex-direction: column; gap: .25rem; }
+  }
   .meta { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1rem; }
   .meta p { margin: 0 0 .3rem; }
 </style>

@@ -1,0 +1,12 @@
+name: "Long Island CW Club (LICW)"
+url: https://longislandcwclub.org/
+category: course
+venue: online přes Zoom
+price: paid
+priceNote: členství v LICW za roční příspěvek
+languages: [angličtina, španělština]
+summary: "Klub s členy z celého světa, který každý týden pořádá desítky online lekcí telegrafie přes Zoom, od začátečníků po pokročilé. Lekce jsou pro členy."
+links:
+  - label: "Online lekce"
+    url: https://www.longislandcwclub.org/class-catalog
+lastChecked: 2026-12-10

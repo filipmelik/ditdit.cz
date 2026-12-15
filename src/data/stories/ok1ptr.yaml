@@ -1,0 +1,8 @@
+callsign: OK1PTR
+name: Petr
+article: /pribehy/ok1ptr/
+order: 2
+teaser: "Příběh se připravuje."
+photo: { file: ok1ptr, width: 240, height: 240 }  # from QRZ.com
+learned: self
+draft: true
