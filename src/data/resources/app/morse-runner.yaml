@@ -1,0 +1,16 @@
+name: "Morse Runner (webová verze)"
+url: https://fritzsche.github.io/WebMorseRunner/
+category: app
+platforms: [web]
+price: free
+languages: [angličtina]
+features: [callsigns, qso]
+summary: "Simulátor závodního provozu: voláš výzvu a odpovídají ti stanice, jejichž volačky a kontrolní kódy přijímáš a zapisuješ, vysíláš klávesami F1–F8. Můžeš volit režim (jedna stanice, pile-up, WPX, CQ WW a další), rychlost, šum, únik i rušení a na konci vidíš skóre. Morse Runner existuje v několika verzích a odnožích (původní program pro Windows od VE3NEA, komunitní edice, porty pro Linux a Mac). Odkazujeme webovou verzi od DJ1TF, protože běží v prohlížeči a nic nemusíš instalovat."
+goodFor: "Trénink příjmu volaček a rychlého, svižného spojení, příprava na první závody."
+lessGoodFor: "Úplné začátky: hodí se, až znaky bezpečně přijímáš. Ovládá se klávesnicí, na telefonu bez externí klávesnice nepohodlné."
+links:
+  - label: "Původní Morse Runner pro Windows (VE3NEA)"
+    url: https://github.com/VE3NEA/MorseRunner
+  - label: "Morse Runner Community Edition"
+    url: https://groups.io/g/MorseRunnerCE
+lastChecked: 2026-12-16
