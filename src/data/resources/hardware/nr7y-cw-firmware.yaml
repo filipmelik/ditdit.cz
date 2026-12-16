@@ -10,7 +10,7 @@ accessibility:
   status: partial
   note: "Původní UV-K5 (v1) má hlasové hlášení menu a režim pro nevidomé. U verze pro UV-K5 v3 a UV-K1 hlasové hlášení dokumentované není."
 cover: { file: nr7y-cw-firmware, width: 151, height: 320 }
-summary: "Upravený firmware, který z levné ruční radiostanice dělá telegrafní stanici i trenažér: elektronický klíč (iambic A/B, Ultimatic, bug), cvičný bzučák bez vysílání s dekódováním na displeji a na UV-K5 v3 / UV-K1 i dril volaček s Farnsworthovým tempem."
+summary: "Upravený firmware, který z levné ruční radiostanice dělá telegrafní stanici i trenažér: elektronický klíč (iambic A/B, Ultimatic, bug), cvičný bzučák bez vysílání s dekódováním na displeji a na UV-K5 v3 / UV-K1 i dril volacích znaků s Farnsworthovým tempem."
 goodFor: "Kdo už má Quansheng a chce trénovat dávání s pastičkou bez dalšího hardwaru."
 lessGoodFor: "Systematické učení znaků – chybí Kochova metoda i náhodné skupiny."
 warnings:

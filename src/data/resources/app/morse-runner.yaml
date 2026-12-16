@@ -5,8 +5,8 @@ platforms: [web]
 price: free
 languages: [angličtina]
 features: [callsigns, qso]
-summary: "Simulátor závodního provozu: voláš výzvu a odpovídají ti stanice, jejichž volačky a kontrolní kódy přijímáš a zapisuješ, vysíláš klávesami F1–F8. Můžeš volit režim (jedna stanice, pile-up, WPX, CQ WW a další), rychlost, šum, únik i rušení a na konci vidíš skóre. Morse Runner existuje v několika verzích a odnožích (původní program pro Windows od VE3NEA, komunitní edice, porty pro Linux a Mac). Odkazujeme webovou verzi od DJ1TF, protože běží v prohlížeči a nic nemusíš instalovat."
-goodFor: "Trénink příjmu volaček a rychlého, svižného spojení, příprava na první závody."
+summary: "Simulátor závodního provozu: voláš výzvu a odpovídají ti stanice, jejichž volací znaky a kontrolní kódy přijímáš a zapisuješ, vysíláš klávesami F1–F8. Můžeš volit režim (jedna stanice, pile-up, WPX, CQ WW a další), rychlost, šum, únik i rušení a na konci vidíš skóre. Morse Runner existuje v několika verzích a odnožích (původní program pro Windows od VE3NEA, komunitní edice, porty pro Linux a Mac). Odkazujeme webovou verzi od DJ1TF, protože běží v prohlížeči a nic nemusíš instalovat."
+goodFor: "Trénink příjmu volacích znaků a rychlého, svižného spojení, příprava na první závody."
 lessGoodFor: "Úplné začátky: hodí se, až znaky bezpečně přijímáš. Ovládá se klávesnicí, na telefonu bez externí klávesnice nepohodlné."
 links:
   - label: "Původní Morse Runner pro Windows (VE3NEA)"
@@ -17,4 +17,4 @@ notes:
   - author: "Matyáš, OK4NEO"
     date: 2026-12
     text: "Používal jsem ho při svém tréninku telegrafie."
-lastChecked: 2026-12-16
+lastChecked: 2026-06-16
