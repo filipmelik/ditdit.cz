@@ -12,12 +12,12 @@ const year = new Date().getFullYear();
     </section>
     <div class="meta">
       <p>
-        Píše {site.author.name}, {site.author.callsign} a přispěvatelé.
+        Píše {site.author.name}, {site.author.callsign} a <a href="/o-webu/#prispevatele">přispěvatelé</a>.
         Bez reklam, bez cookies, bez měření.
       </p>
       <p>
-        Kontakt: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>,
-        návrhy přes <a href={`${site.repo}/issues`}>GitHub</a>. © {year}
+        Kontakt a návrhy: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>,
+        nebo přes <a href={`${site.repo}/issues`}>GitHub</a>. © {year}
       </p>
     </div>
   </div>
