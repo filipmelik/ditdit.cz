@@ -32,7 +32,7 @@ const allNav = [
   { href: '/hardware/', label: 'Hardware', description: 'Konkrétní klíče, elektronické klíče, cvičné bzučáky a adaptéry pro připojení klíče k počítači nebo telefonu.' },
   { href: '/literatura/', label: 'Literatura', description: 'Knihy a volně dostupné texty o telegrafii.' },
   { href: '/provoz/', label: 'Provoz', description: 'Jak probíhá telegrafní spojení, první QSO a provozní zvyklosti.' },
-  { href: '/reference/', label: 'Reference', description: 'Morseova abeceda se zvukem, zkratky, Q-kódy a provozní znaky.' },
+  { href: '/reference/', label: 'Reference', description: 'Morseova abeceda se zvukem: písmena, číslice, interpunkce a provozní znaky.' },
   { href: '/komunita/', label: 'Komunita', description: 'Kluby a místa, kde trénovat s ostatními, videa a užitečné nástroje.' },
   { href: '/o-webu/', label: 'O webu', description: 'Kdo web píše, jak vybírám zdroje, licence a kontakt.' },
 ] as const;

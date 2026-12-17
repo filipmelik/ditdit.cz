@@ -1,0 +1,114 @@
+---
+// The most used Morse characters as tiles with a play button each.
+// No dots and dashes on purpose: characters are learned by ear.
+// The buttons need JS and Web Audio; without them only the characters show.
+import { MORSE } from '../scripts/morse';
+
+interface Char { label: string; code: string; meaning?: string; spoken?: string }
+
+const letters: Char[] = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c) => ({ label: c, code: MORSE[c] }));
+const digits: Char[] = [...'1234567890'].map((c) => ({ label: c, code: MORSE[c] }));
+const punctuation: Char[] = [
+  { label: '?', code: MORSE['?'], meaning: 'otazník, žádost o opakování', spoken: 'otazník' },
+  { label: '/', code: MORSE['/'], meaning: 'lomítko, ve volacích znacích (OK1ABC/P)', spoken: 'lomítko' },
+  { label: '.', code: MORSE['.'], meaning: 'tečka', spoken: 'tečka' },
+  { label: ',', code: MORSE[','], meaning: 'čárka', spoken: 'čárka' },
+];
+// Prosigns are sent as one character, without the gap between the letters.
+const prosigns: Char[] = [
+  { label: 'BT', code: '-...-', meaning: 'oddělovač, pauza mezi myšlenkami' },
+  { label: 'KN', code: '-.--.', meaning: 'předávám jen tobě, ostatní nevstupujte' },
+  { label: 'SK', code: '...-.-', meaning: 'konec spojení' },
+  { label: 'BK', code: '-...-.-', meaning: 'předávám zpět (break)' },
+  { label: 'AS', code: '.-...', meaning: 'čekej' },
+];
+
+const groups = [
+  { title: 'Písmena', chars: letters },
+  { title: 'Číslice', chars: digits },
+  { title: 'Interpunkce', chars: punctuation },
+  { title: 'Provozní znaky', hint: 'anglicky prosigns', note: 'Dávají se jako jeden znak, bez mezery mezi písmeny.', chars: prosigns },
+];
+const isProsign = (c: Char) => prosigns.includes(c);
+---
+<div class="morse-chars" data-morse-chars>
+  {groups.map((g) => (
+    <section>
+      <h3>{g.title}{g.hint && <span class="hint"> ({g.hint})</span>}</h3>
+      {g.note && <p class="note">{g.note}</p>}
+      <ul class:list={['tiles', { wide: g.chars.some((c) => c.meaning) }]}>
+        {g.chars.map((c) => (
+          <li>
+            <span class:list={['ch', { prosign: isProsign(c) }]}>{c.label}</span>
+            {c.meaning && <span class="meaning">{c.meaning}</span>}
+            <button type="button" class="play" data-code={c.code} hidden
+              aria-label={`Přehrát ${isProsign(c) ? `provozní znak ${c.label}` : (c.spoken ?? c.label)}`}>
+              <span aria-hidden="true">▶</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<script>
+  // 20 WPM, 600 Hz, as in the player above.
+  const UNIT = 1.2 / 20, TONE = 600, VOL = 0.3, RAMP = 0.005;
+  const AC = window.AudioContext ?? (window as any).webkitAudioContext;
+  let ctx: AudioContext | undefined;
+  let gain: GainNode | undefined;
+  let active: HTMLButtonElement | undefined;
+  let timer: number | undefined;
+
+  function play(btn: HTMLButtonElement) {
+    ctx ??= new AC();
+    ctx.resume();
+    gain?.disconnect();
+    window.clearTimeout(timer);
+    active?.classList.remove('on');
+
+    gain = ctx.createGain();
+    gain.gain.value = 0;
+    gain.connect(ctx.destination);
+    const osc = ctx.createOscillator();
+    osc.frequency.value = TONE;
+    osc.connect(gain);
+    let t = ctx.currentTime + 0.05;
+    const start = t;
+    for (const sym of btn.dataset.code!) {
+      const len = sym === '.' ? UNIT : 3 * UNIT;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(VOL, t + RAMP);
+      gain.gain.setValueAtTime(VOL, t + len - RAMP);
+      gain.gain.linearRampToValueAtTime(0, t + len);
+      t += len + UNIT;
+    }
+    osc.start(start);
+    osc.stop(t);
+    active = btn;
+    btn.classList.add('on');
+    timer = window.setTimeout(() => btn.classList.remove('on'), (t - start) * 1000);
+  }
+
+  if (AC) {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-morse-chars] .play')) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => play(btn));
+    }
+  }
+</script>
+
+<style>
+  h3 { margin: 1.5rem 0 .6rem; font-size: 1.05rem; }
+  .hint { font-weight: 400; color: var(--muted); }
+  .note { margin: -.3rem 0 .6rem; color: var(--muted); font-size: .95rem; }
+  .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); }
+  .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .tiles li { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: .4rem .5rem .4rem .75rem; }
+  .ch { font-size: 1.35rem; font-weight: 700; min-width: 1.2ch; }
+  .ch.prosign { text-decoration: overline; }
+  .meaning { flex: 1; font-size: .9rem; color: var(--muted); }
+  .play { margin-left: auto; flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 2px solid var(--btn-bg); background: transparent; color: var(--text); font-size: .75rem; cursor: pointer; }
+  .play:hover, .play.on { background: var(--btn-bg); color: var(--on-accent); }
+</style>

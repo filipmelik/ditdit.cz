@@ -1,26 +1,17 @@
 ---
 layout: ../layouts/Page.astro
 title: "Morseova abeceda a reference"
-description: "Morseova abeceda se zvukem, číslice, interpunkce, provozní znaky, zkratky a Q-kódy pro telegrafní provoz."
+description: "Morseova abeceda se zvukem: písmena, číslice, interpunkce a provozní znaky. Přehraj si libovolný text nebo jednotlivé znaky, bez teček a čárek."
 updated: 2026-12-06
-draft: true
 ---
-import MorseCode from '../components/MorseCode.astro';
+import MorseChars from '../components/MorseChars.astro';
 import MorsePlayer from '../components/MorsePlayer.vue';
-import { MORSE } from '../scripts/morse';
 
 <MorsePlayer client:visible />
 
-## Písmena
+## Znaky
 
-<table>
-  <caption>Písmena A–Z v mezinárodní Morseově abecedě</caption>
-  <thead><tr><th scope="col">Znak</th><th scope="col">Kód</th></tr></thead>
-  <tbody>
-    {Object.keys(MORSE).filter((k) => /[A-Z]/.test(k)).map((k) => (
-      <tr><th scope="row">{k}</th><td><MorseCode code={MORSE[k]} /></td></tr>
-    ))}
-  </tbody>
-</table>
+Nejpoužívanější znaky: písmena, číslice, interpunkce a provozní znaky. Klikni na ▶ a poslechni si,
+jak znak zní. Tečky a čárky tu záměrně nejsou, znaky se učíme sluchem, ne očima.
 
-<p class="notice">Zvukové ukázky jednotlivých znaků, číslice, interpunkce a zkratky se připravují.</p>
+<MorseChars />
