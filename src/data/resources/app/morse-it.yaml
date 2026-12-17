@@ -3,6 +3,7 @@ url: https://apps.apple.com/cz/app/morse-it/id284942940?l=cs
 category: app
 platforms: [ios]
 price: freemium
+pick: true
 features: [characters, words, callsigns, sending, external-key]
 languages: [angličtina]
 methods: [Koch]

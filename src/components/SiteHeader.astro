@@ -85,8 +85,13 @@ const current = (href: string) => (isCurrent(href) ? 'page' : isSection(href) ? 
   }
   /* Desktop: logo, menu and theme switch in one row; groups open as small dropdowns. */
   nav { order: 2; margin-left: 2.5rem; }
-  .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.1rem; }
+  .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.75rem; }
   .menu > li { position: relative; }
+  /* A thin pipe between items, centred in the gap; decoration only (empty alt text). */
+  .menu > li + li::before {
+    content: "|"; content: "|" / ""; position: absolute; left: -.875rem; top: 50%;
+    transform: translate(-50%, -54%); color: var(--muted); opacity: .45; pointer-events: none;
+  }
   nav a, .group > summary { color: var(--text); text-decoration: none; padding: .2rem 0; display: inline-block; cursor: pointer; }
   nav a:hover, .group > summary:hover { text-decoration: underline; }
   nav a[aria-current], .group > summary.here {
@@ -141,6 +146,7 @@ const current = (href: string) => (isCurrent(href) ? 'page' : isSection(href) ? 
     nav { padding: .3rem 0 .2rem; }
     .menu { flex-direction: column; align-items: stretch; gap: 0; }
     .menu > li { border-top: 1px solid var(--line); }
+    .menu > li + li::before { content: none; }
     nav a, .group > summary { display: flex; padding: .65rem .2rem; }
     .group > summary { justify-content: space-between; }
     .group ul { position: static; box-shadow: none; border: 0; background: none; padding: 0 0 .4rem .9rem; min-width: 0; }

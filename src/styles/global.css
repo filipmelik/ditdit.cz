@@ -111,3 +111,12 @@ th[scope="row"] { font-size: 1.1rem; color: var(--text); width: 4rem; }
   body { background: #fff; color: #000; }
   a { color: #000; }
 }
+
+/* "Where to start" note above a list (Aplikace). */
+.start-here {
+  margin: 1.25rem 0 1.75rem; padding: .9rem 1.2rem; max-width: var(--measure);
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.start-here p { margin: 0; }
+.start-here p + p { margin-top: .6rem; }

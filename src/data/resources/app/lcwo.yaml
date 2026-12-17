@@ -3,6 +3,7 @@ url: https://lcwo.net/
 category: app
 platforms: [web]
 price: free
+pick: true
 languages: [angličtina, čeština]
 methods: [Koch]
 features: [characters, words, callsigns]

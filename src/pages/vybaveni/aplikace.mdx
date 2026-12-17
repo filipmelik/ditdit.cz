@@ -2,8 +2,20 @@
 layout: ../../layouts/Page.astro
 title: "Aplikace pro výuku telegrafie"
 description: "Aplikace a webové nástroje pro učení a trénink telegrafie: web, iOS, Android i počítač."
-updated: 2026-12-06
+updated: 2026-12-17
 ---
 import ResourceList from '../../components/ResourceList.astro';
+import { site } from '../../data/site';
+
+<aside class="start-here" aria-label="Kde začít">
+
+**Nevíš, kde začít?** Na počítači zkus [LCWO](#lcwo): je zdarma, česky
+a učí znaky Kochovou metodou. Začínala s ním většina z těch, jejichž [příběhy](/pribehy/) tu máme. Na telefonu sáhni po [Morse-It](#morse-it) (jen iPhone)
+nebo [Morse Mania](#morse-mania) (iPhone i Android). Nejlepší aplikace je ale ta, která tě bude bavit,
+takže klidně zkoušej i další.
+
+Máš tip na appku, co tu chybí? <a href={`mailto:${site.author.email}`}>Ozvi se</a>.
+
+</aside>
 
 <ResourceList category="app" filter newTab />

@@ -3,6 +3,7 @@ url: https://dong.digital/morsemania/
 category: app
 platforms: [ios, android]
 price: freemium
+pick: true
 priceNote: jednorázová platby napořád/nebo měsíční předplatné
 languages: [angličtina]
 features: [characters, words, callsigns, sending, external-key]
