@@ -81,6 +81,8 @@ const stories = defineCollection({
     // Photo in public/images/stories/<file>.{avif,jpg}, square, about 240 px.
     photo: z.object({ file: z.string(), width: z.number(), height: z.number() }).optional(),
     teaser: z.string().optional(),
+    // One short line for the homepage teaser; falls back to teaser.
+    hook: z.string().optional(),
     // How they learned: in a course, on their own, or both; course names the course (e.g. "ČRK").
     learned: z.enum(['course', 'self', 'both']).optional(),
     course: z.string().optional(),

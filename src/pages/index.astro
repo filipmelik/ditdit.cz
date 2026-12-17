@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { nav, site } from '../data/site';
+import { site } from '../data/site';
+import { getStories } from '../scripts/stories';
+
+const stories = (await getStories()).filter((s) => !s.data.draft).slice(0, 3);
 ---
 <Base title="Průvodce světem CW pro telegrafisty – začátečníky" description={site.description}>
   <div class="wrap">
@@ -18,18 +21,25 @@ import { nav, site } from '../data/site';
       </p>
     </section>
 
-    <div class="dots-divider" aria-hidden="true"><i></i><i></i></div>
-
-    <section aria-labelledby="sections-title">
-      <h2 id="sections-title">Co na webu najdeš</h2>
-      <ul class="sections">
-        {nav.map((item) => (
+    <section aria-labelledby="stories-title">
+      <h2 id="stories-title">Kdo to už zvládnul?</h2>
+      <ul class="stories">
+        {stories.map((s) => (
           <li>
-            <a href={item.href}>{item.label}</a>
-            <p>{item.description}</p>
+            {s.data.photo && (
+              <picture>
+                <source type="image/avif" srcset={`/images/stories/${s.data.photo.file}.avif`} />
+                <img src={`/images/stories/${s.data.photo.file}.jpg`} width={s.data.photo.width} height={s.data.photo.height} alt="" loading="lazy" decoding="async" />
+              </picture>
+            )}
+            <div>
+              <a href={s.data.article}><span class="call">{s.data.callsign}</span> – {s.data.name}</a>
+              <p>{s.data.hook ?? s.data.teaser}</p>
+            </div>
           </li>
         ))}
       </ul>
+      <p><a href="/pribehy/">Všechny příběhy →</a></p>
     </section>
   </div>
 </Base>
@@ -37,8 +47,14 @@ import { nav, site } from '../data/site';
 <style>
   .hero { padding: 2.5rem 0 .5rem; max-width: 46rem; }
   .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; margin: 0 0 .75rem; }
-  .sections { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-  .sections li { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: .9rem 1rem; }
-  .sections a { font-weight: 700; font-size: 1.1rem; }
-  .sections p { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
+  h2 { margin-top: 2.5rem; }
+  .stories { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .stories li { position: relative; display: flex; gap: .9rem; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: .8rem 1rem; }
+  .stories li:hover, .stories li:focus-within { border-color: var(--accent); }
+  .stories picture { flex: none; }
+  .stories img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); display: block; }
+  .stories a { font-weight: 700; }
+  .stories a::after { content: ""; position: absolute; inset: 0; }
+  .stories .call { letter-spacing: .02em; }
+  .stories p { margin: .25rem 0 0; font-size: .95rem; color: var(--muted); }
 </style>

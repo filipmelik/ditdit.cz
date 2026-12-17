@@ -6,3 +6,4 @@ firstQso: 2025-02
 order: 3
 learned: self
 photo: { file: ok1god, width: 250, height: 250 }  # from QRZ.com
+hook: "V roce 2024 o telegrafii nevěděl nic, dnes aktivuje parky kolem 20 WPM."

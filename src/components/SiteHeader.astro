@@ -11,6 +11,7 @@ const isSection = (href: string) => path.startsWith(href) && path !== href;
     <Logo />
     <nav aria-label="Hlavní navigace">
       <ul>
+        <li><a href="/" aria-current={isCurrent('/') ? 'page' : undefined}>Úvod</a></li>
         {nav.map((item) => (
           <li>
             <a

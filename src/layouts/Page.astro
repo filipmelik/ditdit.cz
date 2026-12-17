@@ -2,6 +2,7 @@
 // Layout for Markdown/MDX content pages.
 import Base from './Base.astro';
 import { nav } from '../data/site';
+import { getStories } from '../scripts/stories';
 
 interface Props {
   frontmatter: {
@@ -13,6 +14,10 @@ interface Props {
 }
 const { title, description, updated, draft } = Astro.props.frontmatter;
 const path = Astro.url.pathname;
+
+// A story article shows the person's photo next to the title (from src/data/stories/).
+const story = (await getStories()).find((s) => s.data.article === path);
+const photo = story?.data.photo;
 const updatedDate = updated ? new Date(updated) : null;
 // YAML may parse an unquoted date into a Date object; always pass on YYYY-MM-DD.
 const updatedIso = updatedDate ? updatedDate.toISOString().slice(0, 10) : undefined;
@@ -37,7 +42,17 @@ const crumbs = [...parents, { name: title, href: path }];
       </ol>
     </nav>
     <article class="prose">
-      <h1>{title}</h1>
+      {photo ? (
+        <div class="head">
+          <h1>{title}</h1>
+          <picture>
+            <source type="image/avif" srcset={`/images/stories/${photo.file}.avif`} />
+            <img src={`/images/stories/${photo.file}.jpg`} width={photo.width} height={photo.height} alt={`${story!.data.name ?? ''} ${story!.data.callsign}`.trim()} decoding="async" />
+          </picture>
+        </div>
+      ) : (
+        <h1>{title}</h1>
+      )}
       <slot />
       {updatedDate && (
         <p class="updated">
@@ -53,5 +68,11 @@ const crumbs = [...parents, { name: title, href: path }];
   .crumbs li + li::before { content: "·"; margin-right: .4rem; color: var(--accent); }
   .crumbs a { color: var(--muted); }
   .crumbs a[aria-current] { text-decoration: none; }
+  .head { display: flex; align-items: center; gap: 1.25rem 2rem; margin-bottom: 1rem; }
+  .head h1 { flex: 1; margin: 0; }
+  /* Photo on the left; the heading stays first in the HTML for screen readers. */
+  .head picture { flex: none; order: -1; }
+  .head img { display: block; width: 10rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--accent); transform: rotate(-2deg); box-shadow: 0 4px 16px rgb(0 0 0 / .18); }
+  @media (max-width: 36rem) { .head img { width: 6.5rem; } }
   .updated { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
 </style>

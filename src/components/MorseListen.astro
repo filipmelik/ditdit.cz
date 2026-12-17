@@ -1,0 +1,103 @@
+---
+// Small "hear it" box: plays a word as Morse code. Each letter appears as it
+// sounds, with no dots and dashes shown, because we learn Morse by ear.
+// Needs JS and Web Audio, so it stays hidden without them.
+// Usage: <MorseListen />  or  <MorseListen text="CQ" />
+interface Props { text?: string }
+const { text = 'ahoj' } = Astro.props;
+---
+<div class="morse-listen" data-morse-listen hidden>
+  <p class="title">Poslechni si, jak telegrafie zní <span class="hint">(napiš třeba svoje jméno)</span></p>
+  <form class="row" data-form>
+    <label class="sr-only" for="morse-listen-text">Text, který se zahraje morseovkou</label>
+    <input id="morse-listen-text" type="text" name="text" value={text} maxlength="20" autocomplete="off" />
+    <button type="submit"><span aria-hidden="true">▶</span> Zahrát</button>
+  </form>
+  <p class="letters" data-out aria-hidden="true"></p>
+</div>
+
+<script>
+  import { MORSE } from '../scripts/morse';
+
+  // 20 WPM characters with Farnsworth spacing at 12 WPM, as many courses recommend.
+  const WPM = 20, EFF = 12, TONE = 600, VOL = 0.25;
+  const dit = 1.2 / WPM;
+  const ta = (60 * WPM - 37.2 * EFF) / (EFF * WPM);
+  const charGap = (3 * ta) / 19, wordGap = (7 * ta) / 19;
+  const AC = window.AudioContext ?? (window as any).webkitAudioContext;
+
+  const clean = (t: string) =>
+    t.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().split('')
+      .filter((c) => c === ' ' || MORSE[c]).join('').replace(/\s+/g, ' ').trim();
+
+  let ctx: AudioContext | undefined;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-morse-listen]')) {
+    if (!AC) break;
+    root.hidden = false;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    let gain: GainNode | undefined;
+    let timers: number[] = [];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = clean(String(new FormData(form).get('text') ?? ''));
+      if (!text) return;
+      ctx ??= new AC();
+      ctx.resume();
+      gain?.disconnect();
+      timers.forEach(clearTimeout);
+      timers = [];
+      out.replaceChildren();
+
+      gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(ctx.destination);
+      const osc = ctx.createOscillator();
+      osc.frequency.value = TONE;
+      osc.connect(gain);
+      const g = gain.gain;
+      const start = ctx.currentTime + 0.1;
+      let t = start;
+
+      for (const [wi, word] of text.split(' ').entries()) {
+        for (const [ci, ch] of [...word].entries()) {
+          // Each letter shows up only once it sounds, so nothing gives the next one away.
+          const gap = wi > 0 && ci === 0;
+          timers.push(window.setTimeout(() => {
+            out.querySelector('.on')?.classList.remove('on');
+            if (gap) out.append(Object.assign(document.createElement('span'), { className: 'gap' }));
+            out.append(Object.assign(document.createElement('span'), { className: 'ch on', textContent: ch }));
+          }, (t - start) * 1000));
+          for (const sym of MORSE[ch]) {
+            const len = sym === '.' ? dit : 3 * dit;
+            g.setValueAtTime(0, t);
+            g.linearRampToValueAtTime(VOL, t + 0.005);
+            g.setValueAtTime(VOL, t + len - 0.005);
+            g.linearRampToValueAtTime(0, t + len);
+            t += len + dit;
+          }
+          t += charGap - dit;
+        }
+        t += wordGap - charGap;
+      }
+      osc.start();
+      osc.stop(t);
+      timers.push(window.setTimeout(() => out.querySelector('.on')?.classList.remove('on'), (t - start + 0.2) * 1000));
+    });
+  }
+</script>
+
+<style>
+  .morse-listen { margin: 1.5rem 0; padding: 1rem 1.15rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
+  .title { margin: 0 0 .6rem; font-weight: 700; }
+  .hint { font-weight: 400; color: var(--muted); }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  input { flex: 1 1 10rem; min-width: 0; font: inherit; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg, transparent); color: var(--text); }
+  button { font: inherit; font-weight: 700; padding: .45rem 1rem; border-radius: var(--radius); border: 2px solid var(--btn-bg); background: var(--btn-bg); color: var(--on-accent); cursor: pointer; }
+  .letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: .8rem 0 0; min-height: 2.2rem; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
+  .letters :global(.ch) { color: var(--muted); transition: color .1s; }
+  .letters :global(.ch.on) { color: var(--accent); }
+  .letters :global(.gap) { width: .8rem; }
+</style>
