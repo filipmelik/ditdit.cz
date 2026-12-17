@@ -85,7 +85,8 @@ const month = (ym: string) => {
   .name { margin: 0 0 .3rem; font-size: 1.15rem; }
   .name a { color: var(--text); }
   .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .4rem 0 .7rem; padding: 0; }
-  .tags li { font-size: .82rem; padding: .1rem .55rem; border-radius: 999px; background: var(--chip); }
+  /* Radius = half of a one-line pill, so a long pill that wraps on a phone becomes a rounded box, not a blob. */
+  .tags li { font-size: .82rem; padding: .1rem .55rem; border-radius: .92em; background: var(--chip); }
   .tags .a11y { outline: 1px solid var(--accent); }
   .features { margin: -.3rem 0 .7rem; font-size: .9rem; color: var(--muted); }
   .features strong { color: var(--text); }
