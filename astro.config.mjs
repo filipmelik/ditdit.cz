@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { rmSync, readdirSync, rmdirSync } from 'node:fs';
+import { rmSync, readdirSync, rmdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { pageMeta, draftRoutes } from './src/scripts/pages.mjs';
@@ -32,9 +32,43 @@ const removeDrafts = {
   },
 };
 
+// Old URLs from before the pages moved under their menu groups (December 2026).
+// A redirect to a draft is skipped: its target is not published.
+const redirects = Object.fromEntries(Object.entries({
+  '/proc-telegrafie/': '/zaciname/proc-telegrafie/',
+  '/jak-zacit/': '/zaciname/jak-zacit/',
+  '/kurzy/': '/zaciname/kurzy/',
+  '/pro-samouky/': '/zaciname/pro-samouky/',
+  '/aplikace/': '/vybaveni/aplikace/',
+  '/klice/': '/vybaveni/klice/',
+  '/hardware/': '/vybaveni/hardware/',
+  '/literatura/': '/materialy/literatura/',
+  '/reference/': '/materialy/reference/',
+  '/provoz/': '/na-pasmu/provoz/',
+  '/komunita/': '/na-pasmu/komunita/',
+}).filter(([, to]) => !drafts.has(to)));
+
+/**
+ * Astro writes the redirect pages with a lowercase doctype, which html-validate
+ * (doctype-style) rejects; the rest of the site uses <!DOCTYPE html>.
+ */
+const fixRedirectPages = {
+  name: 'fix-redirect-pages',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const root = fileURLToPath(dir);
+      for (const from of Object.keys(redirects)) {
+        const file = join(root, from, 'index.html');
+        writeFileSync(file, readFileSync(file, 'utf8').replace(/^<!doctype html>/i, '<!DOCTYPE html>'));
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://ditdit.cz',
   trailingSlash: 'always',
+  redirects,
   build: {
     format: 'directory',
     // One cacheable CSS file instead of inline <style> blocks.
@@ -61,6 +95,7 @@ export default defineConfig({
       },
     }),
     removeDrafts,
+    fixRedirectPages,
   ],
   vite: {
     build: {

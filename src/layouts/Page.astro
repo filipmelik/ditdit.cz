@@ -1,7 +1,7 @@
 ---
 // Layout for Markdown/MDX content pages.
 import Base from './Base.astro';
-import { nav } from '../data/site';
+import { nav, groups } from '../data/site';
 import { getStories } from '../scripts/stories';
 
 interface Props {
@@ -22,15 +22,17 @@ const updatedDate = updated ? new Date(updated) : null;
 // YAML may parse an unquoted date into a Date object; always pass on YYYY-MM-DD.
 const updatedIso = updatedDate ? updatedDate.toISOString().slice(0, 10) : undefined;
 
-// Breadcrumbs follow the URL: /pribehy/ok1god/ → Úvod · Příběhy · Můj příběh.
-// Parent sections take their name from the main menu; a parent missing there is skipped.
+// Breadcrumbs follow the URL: /vybaveni/klice/ → Úvod · Vybavení · Telegrafní klíče.
+// Parent sections take their name from the main menu or its groups; a parent missing there is skipped.
+const sections = [...groups, ...nav];
 const segments = path.split('/').filter(Boolean);
 const parents = segments.slice(0, -1).flatMap((_, i) => {
   const href = `/${segments.slice(0, i + 1).join('/')}/`;
-  const item = nav.find((n) => n.href === href);
+  const item = sections.find((n) => n.href === href);
   return item ? [{ name: item.label, href }] : [];
 });
 const crumbs = [...parents, { name: title, href: path }];
+
 ---
 <Base title={title} description={description} noindex={draft} updated={updatedIso} breadcrumbs={crumbs}>
   <div class="wrap">

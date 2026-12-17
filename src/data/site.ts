@@ -22,18 +22,18 @@ export const site = {
 
 /** Main navigation, in order. Also drives the home page and llms.txt. */
 const allNav = [
-  { href: '/proc-telegrafie/', label: 'Proč telegrafie', description: 'Důvody, proč se telegrafii věnovat i dnes, i když už není pro radioamatéry povinná.' },
-  { href: '/jak-zacit/', label: 'Jak začít', description: 'Pár zásad, na kterých se shodne skoro každý, a jestli se učit v kurzu, sám, nebo s parťákem.' },
-  { href: '/kurzy/', label: 'Kurzy', description: 'Kurzy telegrafie: Český radioklub, CW Academy, Long Island CW Club a další.' },
-  { href: '/pro-samouky/', label: 'Pro samouky', description: 'Hrubý postup pro ty, kdo se učí sami: od znaků přes slova k dávání a prvnímu spojení.' },
+  { href: '/zaciname/proc-telegrafie/', label: 'Proč telegrafie', description: 'Důvody, proč se telegrafii věnovat i dnes, i když už není pro radioamatéry povinná.' },
+  { href: '/zaciname/jak-zacit/', label: 'Jak začít', description: 'Pár zásad, na kterých se shodne skoro každý, a jestli se učit v kurzu, sám, nebo s parťákem.' },
+  { href: '/zaciname/kurzy/', label: 'Kurzy', description: 'Kurzy telegrafie: Český radioklub, CW Academy, Long Island CW Club a další.' },
+  { href: '/zaciname/pro-samouky/', label: 'Pro samouky', description: 'Hrubý postup pro ty, kdo se učí sami: od znaků přes slova k dávání a prvnímu spojení.' },
+  { href: '/vybaveni/aplikace/', label: 'Aplikace', description: 'Aplikace a webové nástroje pro učení a trénink morseovky.' },
+  { href: '/vybaveni/klice/', label: 'Klíče', description: 'Ruční klíč, pastička, bug a sideswiper: jak fungují a jaký klíč vybrat na začátek.' },
+  { href: '/vybaveni/hardware/', label: 'Hardware', description: 'Konkrétní klíče, elektronické klíče, cvičné bzučáky a adaptéry pro připojení klíče k počítači nebo telefonu.' },
+  { href: '/materialy/literatura/', label: 'Literatura', description: 'Knihy a volně dostupné texty o telegrafii.' },
+  { href: '/na-pasmu/provoz/', label: 'Provoz', description: 'Jak probíhá telegrafní spojení, první QSO a provozní zvyklosti.' },
+  { href: '/materialy/reference/', label: 'Reference', description: 'Morseova abeceda se zvukem: písmena, číslice, interpunkce a provozní znaky.' },
+  { href: '/na-pasmu/komunita/', label: 'Komunita', description: 'Kluby a místa, kde trénovat s ostatními, videa a užitečné nástroje.' },
   { href: '/pribehy/', label: 'Příběhy', description: 'Jak se telegrafii naučili jiní radioamatéři a jak proběhlo jejich první spojení.' },
-  { href: '/aplikace/', label: 'Aplikace', description: 'Aplikace a webové nástroje pro učení a trénink morseovky.' },
-  { href: '/klice/', label: 'Klíče', description: 'Ruční klíč, pastička, bug a sideswiper: jak fungují a jaký klíč vybrat na začátek.' },
-  { href: '/hardware/', label: 'Hardware', description: 'Konkrétní klíče, elektronické klíče, cvičné bzučáky a adaptéry pro připojení klíče k počítači nebo telefonu.' },
-  { href: '/literatura/', label: 'Literatura', description: 'Knihy a volně dostupné texty o telegrafii.' },
-  { href: '/provoz/', label: 'Provoz', description: 'Jak probíhá telegrafní spojení, první QSO a provozní zvyklosti.' },
-  { href: '/reference/', label: 'Reference', description: 'Morseova abeceda se zvukem: písmena, číslice, interpunkce a provozní znaky.' },
-  { href: '/komunita/', label: 'Komunita', description: 'Kluby a místa, kde trénovat s ostatními, videa a užitečné nástroje.' },
   { href: '/o-webu/', label: 'O webu', description: 'Kdo web píše, jak vybírám zdroje, licence a kontakt.' },
 ] as const;
 
@@ -41,3 +41,30 @@ const allNav = [
 // from the menu too. In dev they stay visible.
 const drafts = draftRoutes();
 export const nav = allNav.filter((item) => import.meta.env.DEV || !drafts.has(item.href));
+
+/**
+ * Menu groups. Their pages live under the group's URL (/vybaveni/klice/), so the
+ * breadcrumbs follow the URL. Each group also has a small overview page of its own.
+ */
+const allGroups = [
+  { href: '/zaciname/', label: 'Začínáme', description: 'Proč se telegrafii učit, jak začít, kurzy a cesta pro samouky.' },
+  { href: '/vybaveni/', label: 'Vybavení', description: 'Aplikace pro trénink, telegrafní klíče a další hardware.' },
+  { href: '/materialy/', label: 'Materiály', description: 'Knihy o telegrafii a Morseova abeceda se zvukem.' },
+  { href: '/na-pasmu/', label: 'Na pásmu', description: 'Telegrafní provoz a místa, kde trénovat s ostatními.' },
+] as const;
+
+type NavItem = (typeof nav)[number];
+export type MenuGroup = (typeof allGroups)[number] & { items: NavItem[] };
+export type MenuEntry = MenuGroup | NavItem;
+
+/** Groups with their published pages; a group with no published page is left out. */
+export const groups: MenuGroup[] = allGroups
+  .map((g) => ({ ...g, items: nav.filter((n) => n.href.startsWith(g.href)) }))
+  .filter((g) => g.items.length > 0);
+
+/** Header menu: groups (opening a small list) and the top-level pages, in nav order. */
+export const menu: MenuEntry[] = nav.flatMap((item): MenuEntry[] => {
+  const group = groups.find((g) => item.href.startsWith(g.href));
+  if (!group) return [item];
+  return group.items[0] === item ? [group] : [];
+});

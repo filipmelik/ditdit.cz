@@ -1,0 +1,31 @@
+---
+// Overview page of a menu group (/vybaveni/ …): its pages with a short description.
+import Page from '../layouts/Page.astro';
+import { groups, type MenuGroup } from '../data/site';
+
+export function getStaticPaths() {
+  return groups.map((g) => ({ params: { group: g.href.slice(1, -1) }, props: { group: g } }));
+}
+
+const { group } = Astro.props as { group: MenuGroup };
+---
+<Page frontmatter={{ title: group.label, description: group.description }}>
+  <p>{group.description}</p>
+  <ul class="overview">
+    {group.items.map((item) => (
+      <li>
+        <a href={item.href}>{item.label}</a>
+        <p>{item.description}</p>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .overview { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .overview li {
+    padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .overview a { font-size: 1.15rem; font-weight: 700; }
+  .overview p { margin: .3rem 0 0; color: var(--muted); }
+</style>
