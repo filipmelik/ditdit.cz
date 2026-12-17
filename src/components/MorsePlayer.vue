@@ -3,13 +3,24 @@
 // Rendered on the server as a working form; becomes interactive on hydration.
 // Letters appear one by one as they sound, with no dots and dashes shown,
 // because we learn Morse by ear.
-import { ref, watch, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { MORSE } from '../scripts/morse';
 
-const props = withDefaults(defineProps<{ initialText?: string }>(), { initialText: 'CQ CQ DE DITDIT' });
+// title: the box heading; hint: muted text after it; titleTag: 'h2' on Reference,
+// 'p' where the box sits inside running text. Anything passed inside the tag
+// shows at the bottom of the box.
+// spacing: Farnsworth timing, the gaps between letters and words are stretched
+// to this overall speed (WPM) while the letters keep the slider speed.
+// Leave it out for standard spacing.
+const props = withDefaults(
+  defineProps<{ initialText?: string; title?: string; hint?: string; titleTag?: 'h2' | 'p'; initialWpm?: number; spacing?: number }>(),
+  { initialText: 'CQ CQ DE DITDIT', title: 'Přehrát text v morseovce', titleTag: 'h2', initialWpm: 18 },
+);
 
 const text = ref(props.initialText);
-const wpm = ref(18);
+const wpm = ref(props.initialWpm);
+// Overall speed used for the gaps; never faster than the letters themselves.
+const effective = computed(() => (props.spacing ? Math.min(props.spacing, wpm.value) : wpm.value));
 const tone = ref(600);
 const playing = ref(false);
 const status = ref('');
@@ -58,6 +69,12 @@ function play() {
     if (!ctx || !gain) return;
     while (t < ctx.currentTime + AHEAD) {
       const unit = 1.2 / wpm.value;
+      // Standard gaps are 3 units between letters and 7 between words; with
+      // Farnsworth spacing they come from the slower overall speed.
+      const c = wpm.value, e = effective.value;
+      const ta = (60 * c - 37.2 * e) / (c * e);
+      const letterGap = e < c ? (3 * ta) / 19 : 3 * unit;
+      const wordGap = e < c ? (7 * ta) / 19 : 7 * unit;
       if (i >= chars.length) {
         // All scheduled: finish once the last element has sounded.
         window.clearInterval(loop);
@@ -69,7 +86,7 @@ function play() {
       }
       const ch = chars[i];
       if (ch === ' ') {
-        t += unit * 4; // 7 in total with the 3 after each letter
+        t += wordGap - letterGap; // the letter gap is already in
         gap = sawLetter;
         i++;
         continue;
@@ -93,7 +110,7 @@ function play() {
       t += len + unit;
       j++;
       if (j >= MORSE[ch].length) {
-        t += unit * 2;
+        t += letterGap - unit; // one unit already follows each element
         j = 0;
         i++;
       }
@@ -118,7 +135,7 @@ onBeforeUnmount(stop);
 
 <template>
   <form class="mp" @submit.prevent="playing ? stop() : play()" aria-labelledby="mp-heading">
-    <h2 id="mp-heading" class="mp-title">Přehrát text v morseovce</h2>
+    <component :is="titleTag" id="mp-heading" class="mp-title">{{ title }}<span v-if="hint" class="mp-hint"> ({{ hint }})</span></component>
     <div class="mp-text">
       <label class="sr-only" for="mp-text">Text</label>
       <input id="mp-text" v-model="text" type="text" autocomplete="off" spellcheck="false" />
@@ -132,7 +149,7 @@ onBeforeUnmount(stop);
     </p>
     <div class="mp-row">
       <label class="mp-field">
-        <span>Rychlost: {{ wpm }} WPM</span>
+        <span>Rychlost: {{ wpm }} WPM<template v-if="effective < wpm">, mezery jako {{ effective }} WPM</template></span>
         <input v-model.number="wpm" type="range" min="5" max="40" step="1" />
       </label>
       <label class="mp-field">
@@ -141,12 +158,16 @@ onBeforeUnmount(stop);
       </label>
     </div>
     <p class="mp-status" role="status" aria-live="polite">{{ status }}</p>
+    <div v-if="$slots.default" class="mp-more"><slot /></div>
   </form>
 </template>
 
 <style scoped>
   .mp { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
-  .mp-title { font-size: 1.1rem; margin: 0 0 .75rem; }
+  .mp-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 .75rem; }
+  .mp-hint { font-weight: 400; color: var(--muted); }
+  .mp-more { margin-top: .4rem; font-size: .95rem; color: var(--muted); }
+  .mp-more :deep(p) { margin: 0; }
   .mp-field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; flex: 1; }
   .mp-field span { font-weight: 700; font-size: .95rem; }
   .mp-row { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
