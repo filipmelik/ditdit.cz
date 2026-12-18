@@ -53,8 +53,8 @@ const isProsign = (c: Char) => prosigns.includes(c);
 </div>
 
 <script>
-  // 20 WPM, 600 Hz, as in the player above.
-  const UNIT = 1.2 / 20, TONE = 600, VOL = 0.3, RAMP = 0.005;
+  // 18 WPM, 600 Hz, as the player above starts. The speed is also named in the text in reference.mdx.
+  const UNIT = 1.2 / 18, TONE = 600, VOL = 0.3, RAMP = 0.005;
   const AC = window.AudioContext ?? (window as any).webkitAudioContext;
   let ctx: AudioContext | undefined;
   let gain: GainNode | undefined;

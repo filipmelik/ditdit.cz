@@ -5,22 +5,56 @@
 // because we learn Morse by ear.
 import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { MORSE } from '../scripts/morse';
+import WpmTip from './WpmTip.vue';
 
-// title: the box heading; hint: muted text after it; titleTag: 'h2' on Reference,
-// 'p' where the box sits inside running text. Anything passed inside the tag
-// shows at the bottom of the box.
+// title: the heading inside the box. labelledby: id of a heading on the page to use
+// instead; the box then has none of its own. hint: visible label of the text field. Anything passed inside the tag shows
+// at the bottom of the box.
 // spacing: Farnsworth timing, the gaps between letters and words are stretched
-// to this overall speed (WPM) while the letters keep the slider speed.
-// Leave it out for standard spacing.
+// to this overall speed (WPM) while the letters keep their own speed. It is the
+// starting position of the spacing slider; leave it out for standard spacing.
 const props = withDefaults(
-  defineProps<{ initialText?: string; title?: string; hint?: string; titleTag?: 'h2' | 'p'; initialWpm?: number; spacing?: number }>(),
-  { initialText: 'CQ CQ DE DITDIT', title: 'Přehrát text v morseovce', titleTag: 'h2', initialWpm: 18 },
+  defineProps<{ initialText?: string; title?: string; labelledby?: string; hint?: string; initialWpm?: number; spacing?: number }>(),
+  { initialText: 'CQ CQ DE DITDIT', title: 'Přehrát text v morseovce', initialWpm: 18 },
 );
 
 const text = ref(props.initialText);
 const wpm = ref(props.initialWpm);
-// Overall speed used for the gaps; never faster than the letters themselves.
-const effective = computed(() => (props.spacing ? Math.min(props.spacing, wpm.value) : wpm.value));
+// Overall speed used for the gaps; null = standard spacing, which then follows the letter speed.
+const gaps = ref<number | null>(props.spacing ?? null);
+// Never faster than the letters themselves.
+const effective = computed(() => Math.min(gaps.value ?? wpm.value, wpm.value));
+const gapsText = computed(() => (effective.value < wpm.value ? `jako ${effective.value} WPM` : 'standardní'));
+// In the template, the slider's max comes before its value: the browser clamps the value to the current max.
+function setGaps(e: Event) {
+  const v = Number((e.target as HTMLInputElement).value);
+  gaps.value = v < wpm.value ? v : null; // the right end means standard spacing
+}
+// Only characters that exist in Morse can be typed. Accented letters are fine and
+// sound like the plain ones (Jiří → JIRI); phones type curly quotes and long dashes.
+const toMorse = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/[–—]/g, '-').replace(/\s/g, ' ').toUpperCase();
+const allowed = (c: string) => [...toMorse(c)].every((m) => m === ' ' || MORSE[m]);
+const clean = (s: string) => [...s.normalize('NFC')].filter(allowed).join('');
+const error = ref('');
+function onText(e: Event) {
+  const el = e.target as HTMLInputElement;
+  // A dead key (´ before a letter) is not finished yet; compositionend comes after it.
+  if ((e as InputEvent).isComposing) return;
+  const bad = [...new Set([...el.value.normalize('NFC')].filter((c) => !allowed(c)))];
+  if (bad.length) {
+    // Drop them and keep the cursor where it was.
+    const caret = clean(el.value.slice(0, el.selectionStart ?? el.value.length)).length;
+    el.value = clean(el.value);
+    el.setSelectionRange(caret, caret);
+    const shown = bad.slice(0, 5).map((c) => `„${c}“`).join(', ') + (bad.length > 5 ? '…' : '');
+    error.value = `${bad.length > 1 ? 'Znaky' : 'Znak'} ${shown} v morseovce zahrát neumíme. Použij písmena, číslice, mezeru nebo ${PUNCTUATION}`;
+  } else if (e.type === 'input') {
+    error.value = '';
+  }
+  text.value = el.value;
+}
+const PUNCTUATION = Object.keys(MORSE).filter((c) => !/[A-Z0-9]/.test(c)).join(' ');
 const tone = ref(600);
 const playing = ref(false);
 const status = ref('');
@@ -46,8 +80,9 @@ watch(tone, (hz) => {
 function play() {
   stop();
   letters.value = [];
-  const chars = [...text.value.toUpperCase()].filter((c) => c === ' ' || MORSE[c]);
-  if (!chars.some((c) => c !== ' ')) return;
+  const chars = [...toMorse(text.value)].filter((c) => c === ' ' || MORSE[c]);
+  if (!chars.some((c) => c !== ' ')) { error.value = 'Nejdřív napiš, co chceš přehrát.'; return; }
+  error.value = '';
 
   ctx = new AudioContext();
   osc = ctx.createOscillator();
@@ -134,13 +169,14 @@ onBeforeUnmount(stop);
 </script>
 
 <template>
-  <form class="mp" @submit.prevent="playing ? stop() : play()" aria-labelledby="mp-heading">
-    <component :is="titleTag" id="mp-heading" class="mp-title">{{ title }}<span v-if="hint" class="mp-hint"> ({{ hint }})</span></component>
+  <form class="mp" @submit.prevent="playing ? stop() : play()" :aria-labelledby="labelledby ?? 'mp-heading'">
+    <h2 v-if="!labelledby" id="mp-heading" class="mp-title">{{ title }}</h2>
+    <label :class="hint ? 'mp-hint' : 'sr-only'" for="mp-text">{{ hint ?? 'Text' }}</label>
     <div class="mp-text">
-      <label class="sr-only" for="mp-text">Text</label>
-      <input id="mp-text" v-model="text" type="text" autocomplete="off" spellcheck="false" />
+      <input id="mp-text" :value="text" type="text" aria-describedby="mp-error" @input="onText" @compositionend="onText" autocomplete="off" spellcheck="false" />
       <button class="btn btn-primary" type="submit"><span aria-hidden="true">{{ playing ? '■' : '▶' }}</span> {{ playing ? 'Zastavit' : 'Přehrát' }}</button>
     </div>
+    <p id="mp-error" class="mp-error" role="alert">{{ error }}</p>
     <p class="mp-letters" aria-hidden="true">
       <template v-for="(l, i) in letters" :key="i">
         <span v-if="l === null" class="gap"></span>
@@ -148,12 +184,16 @@ onBeforeUnmount(stop);
       </template>
     </p>
     <div class="mp-row">
+      <div class="mp-field">
+        <span class="mp-label"><label for="mp-speed">Rychlost: {{ wpm }}</label> <WpmTip id="wpm-tip-player" /></span>
+        <input id="mp-speed" v-model.number="wpm" type="range" min="5" max="40" step="1" :aria-valuetext="`${wpm} WPM`" />
+      </div>
       <label class="mp-field">
-        <span>Rychlost: {{ wpm }} WPM<template v-if="effective < wpm">, mezery jako {{ effective }} WPM</template></span>
-        <input v-model.number="wpm" type="range" min="5" max="40" step="1" />
+        <span class="mp-label">Mezery: {{ gapsText }}</span>
+        <input type="range" min="5" :max="wpm" step="1" :value="effective" :aria-valuetext="gapsText" @input="setGaps" />
       </label>
       <label class="mp-field">
-        <span>Tón: {{ tone }} Hz</span>
+        <span class="mp-label">Tón: {{ tone }} Hz</span>
         <input v-model.number="tone" type="range" min="400" max="900" step="10" />
       </label>
     </div>
@@ -165,14 +205,16 @@ onBeforeUnmount(stop);
 <style scoped>
   .mp { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
   .mp-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 .75rem; }
-  .mp-hint { font-weight: 400; color: var(--muted); }
+  .mp-hint { display: block; margin-bottom: .4rem; color: var(--muted); }
   .mp-more { margin-top: .4rem; font-size: .95rem; color: var(--muted); }
   .mp-more :deep(p) { margin: 0; }
-  .mp-field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; flex: 1; }
-  .mp-field span { font-weight: 700; font-size: .95rem; }
+  .mp-field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; flex: 1 1 11rem; min-width: 0; }
+  .mp-label { font-weight: 700; font-size: .95rem; }
   .mp-row { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .mp-text { display: flex; gap: .5rem; flex-wrap: wrap; }
   .mp-text input { flex: 1 1 10rem; min-width: 0; }
+  .mp-error { margin: .5rem 0 0; color: var(--error); font-weight: 700; font-size: .95rem; }
+  .mp-error:empty { display: none; }
   .mp-letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: .8rem 0 .9rem; min-height: 2.2rem; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
   .mp-letters .ch { color: var(--muted); transition: color .1s; }
   .mp-letters .ch.on { color: var(--accent); }

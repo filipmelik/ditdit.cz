@@ -17,6 +17,7 @@
   --chip: #ece2cc;
   --note-bg: #f3ead6;
   --focus: #1f5fbf;
+  --error: #b3261e;
 
   --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -45,6 +46,7 @@
     --chip: #332c22;
     --note-bg: #2b251c;
     --focus: #8ab4ff;
+    --error: #ff9d92;
   }
 }
 
@@ -64,4 +66,5 @@
   --chip: #332c22;
   --note-bg: #2b251c;
   --focus: #8ab4ff;
+  --error: #ff9d92;
 }

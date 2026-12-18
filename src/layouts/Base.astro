@@ -37,5 +37,35 @@ const props = Astro.props;
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      // Explanations of terms (WpmTip.vue): CSS opens them, this closes them with
+      // Escape or a tap elsewhere, and makes a tap open them in Safari too
+      // (it does not focus a tapped button).
+      const tips = () => document.querySelectorAll<HTMLElement>('[data-tip]');
+      const close = (tip: HTMLElement) => {
+        tip.dataset.closed = '';
+        if (tip.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      };
+      document.addEventListener('keydown', (e) => {
+        // Escape hides the box but keeps the keyboard focus on the word.
+        if (e.key === 'Escape') tips().forEach((tip) => { tip.dataset.closed = ''; });
+      });
+      document.addEventListener('pointerdown', (e) => {
+        tips().forEach((tip) => { if (!tip.contains(e.target as Node)) close(tip); });
+      });
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest<HTMLElement>('.tip-btn');
+        if (!btn) return;
+        delete btn.closest<HTMLElement>('[data-tip]')!.dataset.closed;
+        btn.focus();
+      });
+      const reopen = (e: Event) => {
+        const tip = (e.target as Element).closest?.<HTMLElement>('[data-tip]');
+        // Moving within the word and its box does not bring back a box closed by Escape.
+        if (tip && !tip.contains((e as MouseEvent).relatedTarget as Node | null)) delete tip.dataset.closed;
+      };
+      document.addEventListener('mouseover', reopen);
+      document.addEventListener('focusin', reopen);
+    </script>
   </body>
 </html>

@@ -5,6 +5,7 @@ description: "Morseova abeceda se zvukem: písmena, číslice, interpunkce a pro
 updated: 2026-12-06
 ---
 import MorseChars from '../../components/MorseChars.astro';
+import WpmTip from '../../components/WpmTip.vue';
 import MorsePlayer from '../../components/MorsePlayer.vue';
 
 <MorsePlayer client:visible />
@@ -12,6 +13,6 @@ import MorsePlayer from '../../components/MorsePlayer.vue';
 ## Znaky
 
 Nejpoužívanější znaky: písmena, číslice, interpunkce a provozní znaky. Klikni na ▶ a poslechni si,
-jak znak zní. Tečky a čárky tu záměrně nejsou, znaky se učíme sluchem, ne očima.
+jak znak zní při rychlosti 18 <WpmTip />. Tečky a čárky tu záměrně nejsou, znaky se učíme sluchem, ne očima.
 
 <MorseChars />
