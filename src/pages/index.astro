@@ -4,7 +4,7 @@ import MorsePlayer from '../components/MorsePlayer.vue';
 import { site } from '../data/site';
 import { getStories } from '../scripts/stories';
 
-const stories = (await getStories()).filter((s) => !s.data.draft).slice(0, 3);
+const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homepage).slice(0, 3);
 ---
 <Base title="Průvodce světem CW pro telegrafisty – začátečníky" description={site.description}>
   <div class="wrap">

@@ -89,6 +89,8 @@ const stories = defineCollection({
     firstQso: z.string().regex(/^\d{4}-\d{2}$/, 'YYYY-MM').optional(),
     // Lower comes first; ties are sorted by callsign.
     order: z.number().default(100),
+    // false: only on /pribehy/, not in the homepage teaser (which shows the first three).
+    homepage: z.boolean().default(true),
     draft: z.boolean().default(false),
   }),
 });

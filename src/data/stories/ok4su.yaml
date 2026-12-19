@@ -1,0 +1,8 @@
+callsign: OK4SU
+name: Jakub
+article: /pribehy/ok4su/
+teaser: "Samouk, který každé ráno pár minut poslouchal a zapisoval do sešitu. Půl roku po prvních písmenech K a M vyrazil na první SOTA aktivaci a dnes má za sebou skoro 6 000 spojení."
+order: 2
+photo: { file: ok4su, width: 320, height: 320 }
+learned: self
+hook: "Začal sešitem a pár minutami každé ráno, dnes má skoro 6 000 spojení."

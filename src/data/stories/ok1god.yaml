@@ -4,6 +4,7 @@ article: /pribehy/ok1god/
 teaser: "Od LCWO a aplikací v telefonu k prvnímu spojení o obědové pauze, ze kterého rozuměl tak jednomu procentu. Dnes aktivuje parky převážně telegrafií rychlostí kolem 20WPM."
 firstQso: 2025-02
 order: 3
+homepage: false
 learned: self
 photo: { file: ok1god, width: 250, height: 250 }  # from QRZ.com
 hook: "V roce 2024 o telegrafii nevěděl nic, dnes aktivuje parky kolem 20 WPM."
