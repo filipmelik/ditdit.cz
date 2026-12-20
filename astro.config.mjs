@@ -39,7 +39,8 @@ const redirects = Object.fromEntries(Object.entries({
   '/jak-zacit/': '/zaciname/jak-zacit/',
   '/kurzy/': '/zaciname/kurzy/',
   '/pro-samouky/': '/zaciname/pro-samouky/',
-  '/aplikace/': '/vybaveni/aplikace/',
+  '/aplikace/': '/materialy/aplikace/',
+  '/vybaveni/aplikace/': '/materialy/aplikace/',  // moved to Materiály
   '/klice/': '/vybaveni/klice/',
   '/hardware/': '/vybaveni/hardware/',
   '/literatura/': '/materialy/literatura/',

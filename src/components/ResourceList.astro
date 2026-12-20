@@ -64,7 +64,7 @@ const showFilter = filter && items.length > 1 && (filterPlatforms.length > 1 || 
   // Progressive enhancement: the filter is hidden until this runs, so without JS every card stays visible.
   // Platforms: any of the ticked ones. Features: all of the ticked ones.
   // The state lives in the URL, so other pages can link to a prefilled filter:
-  //   /vybaveni/aplikace/?platform=ios&feature=characters&feature=sending   (or feature=characters,sending)
+  //   /materialy/aplikace/?platform=ios&feature=characters&feature=sending   (or feature=characters,sending)
   for (const root of document.querySelectorAll<HTMLElement>('[data-filterable]')) {
     const form = root.querySelector<HTMLElement>('[data-filters]');
     const count = root.querySelector<HTMLElement>('[data-count]');

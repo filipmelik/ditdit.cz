@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 /**
  * One YAML file per resource in src/data/resources/<category>/, e.g. app/lcwo.yaml.
  * The folder must match the category field. The file name (without .yaml) is the id,
- * used as the card's anchor (e.g. /vybaveni/aplikace/#lcwo), so it must be unique across folders.
+ * used as the card's anchor (e.g. /materialy/aplikace/#lcwo), so it must be unique across folders.
  * Entries with draft: true are shown only in dev, never in the build.
  */
 const resources = defineCollection({
@@ -33,7 +33,7 @@ const resources = defineCollection({
     priceNote: z.string().optional(),
     languages: z.array(z.string()).default([]),
     methods: z.array(z.string()).default([]),
-    // What an app can train; drives the filter on /vybaveni/aplikace/. Labels in src/scripts/resources.ts.
+    // What an app can train; drives the filter on /materialy/aplikace/. Labels in src/scripts/resources.ts.
     features: z.array(z.enum(['characters', 'words', 'callsigns', 'sending', 'external-key', 'qso', 'online', 'game'])).default([]),
     accessibility: z.object({
       status: z.enum(['yes', 'partial', 'no', 'unknown']),

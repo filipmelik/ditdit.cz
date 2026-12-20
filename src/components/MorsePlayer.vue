@@ -13,7 +13,7 @@ import WpmTip from './WpmTip.vue';
 // spacing: Farnsworth timing, the gaps between letters and words are stretched
 // to this overall speed (WPM) while the letters keep their own speed. It is the
 // starting position of the spacing slider; leave it out for standard spacing.
-// fromLink: take the text from a shared link (/?t=filip). Homepage only.
+// fromLink: take the text from a shared link (/?m=…). Homepage only.
 const props = withDefaults(
   defineProps<{ initialText?: string; title?: string; labelledby?: string; hint?: string; initialWpm?: number; spacing?: number; fromLink?: boolean }>(),
   { initialText: 'CQ CQ DE DITDIT', title: 'Přehrát text v morseovce', initialWpm: 18 },
@@ -39,6 +39,7 @@ const allowed = (c: string) => [...toMorse(c)].every((m) => m === ' ' || MORSE[m
 const clean = (s: string) => [...s.normalize('NFC')].filter(allowed).join('');
 const error = ref('');
 const shared = ref(false); // the text came from a shared link
+const hidden = ref(false); // … and stays secret until it has played to the end
 // Cleans the field the event came from and returns the error to show ('' = fine).
 function check(e: Event, before: string) {
   const el = e.target as HTMLInputElement;
@@ -121,7 +122,8 @@ function play() {
         window.clearInterval(loop);
         timers.push(window.setTimeout(() => {
           stop();
-          status.value = 'Přehrávání skončilo.';
+          status.value = hidden.value ? `Přehrávání skončilo. Zpráva: ${text.value}` : 'Přehrávání skončilo.';
+          hidden.value = false;
         }, (t - ctx.currentTime) * 1000 + 100));
         return;
       }
@@ -173,6 +175,18 @@ function stop() {
 
 // "Poslat kamarádovi": a dialog to write a message, which becomes a link to the homepage
 // with the text filled in. Phones open their share menu; elsewhere the link is copied.
+// The text is encoded (base64url), so it can't be read from the link before it's played.
+// That only hides it from view; it is no encryption.
+const encode = (t: string) =>
+  btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function decode(m: string) {
+  try {
+    const bytes = Uint8Array.from(atob(m.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return ''; // damaged link
+  }
+}
 const dialog = ref<HTMLDialogElement>();
 const message = ref('');
 const messageError = ref('');
@@ -182,7 +196,7 @@ function openShare() {
   stop();
   canShare.value = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;
   // Offer what they wrote in the player, but not our own sample text.
-  message.value = text.value === props.initialText ? '' : text.value.trim();
+  message.value = hidden.value || text.value === props.initialText ? '' : text.value.trim();
   messageError.value = '';
   shareStatus.value = '';
   dialog.value?.showModal();
@@ -197,7 +211,7 @@ async function share() {
   const t = message.value.trim();
   if (!t) { messageError.value = 'Nejdřív napiš, co chceš poslat.'; return; }
   messageError.value = '';
-  const url = `${location.origin}/?t=${encodeURIComponent(t)}`;
+  const url = `${location.origin}/?m=${encode(t)}`;
   if (canShare.value) {
     try {
       await navigator.share({ text: 'Poslechni si, co ti posílám v morseovce:', url });
@@ -220,10 +234,13 @@ async function share() {
 const form = ref<HTMLFormElement>();
 onMounted(() => {
   if (!props.fromLink) return;
-  const t = clean(new URLSearchParams(location.search).get('t') ?? '').trim().slice(0, 100);
+  const params = new URLSearchParams(location.search);
+  // ?t= is the older form, with the text readable in the link.
+  const t = clean(decode(params.get('m') ?? '') || (params.get('t') ?? '')).trim().slice(0, 100);
   if (!t) return;
   text.value = t;
   shared.value = true;
+  hidden.value = true;
   const heading = props.labelledby && document.getElementById(props.labelledby);
   (heading || form.value)?.scrollIntoView({ block: 'start' });
   form.value?.querySelector<HTMLElement>('[type="submit"]')?.focus({ preventScroll: true });
@@ -237,9 +254,9 @@ onBeforeUnmount(stop);
   <div class="mp-root">
     <form ref="form" class="mp" @submit.prevent="playing ? stop() : play()" :aria-labelledby="labelledby ?? 'mp-heading'">
       <h2 v-if="!labelledby" id="mp-heading" class="mp-title">{{ title }}</h2>
-      <label id="mp-hint" :class="hint ? 'mp-hint' : 'sr-only'" for="mp-text">{{ shared ? 'Někdo ti posílá zprávu v morseovce. Pusť si ji!' : hint ?? 'Text' }}</label>
+      <label id="mp-hint" :class="hint ? 'mp-hint' : 'sr-only'" for="mp-text">{{ hidden ? 'Někdo ti posílá zprávu v morseovce. Pusť si ji!' : shared ? 'Tohle ti někdo poslal:' : hint ?? 'Text' }}</label>
       <div class="mp-text">
-        <input id="mp-text" :value="text" type="text" aria-describedby="mp-error" @input="onText" @compositionend="onText" autocomplete="off" spellcheck="false" />
+        <input id="mp-text" :value="hidden ? '' : text" :readonly="hidden" :placeholder="hidden ? 'Skrytá zpráva' : undefined" type="text" aria-describedby="mp-error" @input="onText" @compositionend="onText" autocomplete="off" spellcheck="false" />
         <button class="btn btn-primary mp-btn" type="submit" :aria-describedby="shared ? 'mp-hint' : undefined"><span aria-hidden="true">{{ playing ? '■' : '▶' }}</span><span class="mp-btn-text">{{ playing ? 'Zastavit' : 'Přehrát' }}</span></button>
         <button class="btn btn-secondary mp-btn mp-share" type="button" aria-haspopup="dialog" title="Poslat kamarádovi" @click="openShare">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
