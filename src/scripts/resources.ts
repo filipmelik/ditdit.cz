@@ -10,7 +10,7 @@ export async function getResources(category: Category | Category[]) {
   const all = await getCollection('resources', ({ data }) =>
     wanted.includes(data.category) && (import.meta.env.DEV || !data.draft));
   return all.sort((a, b) =>
-    Number(b.data.pick) - Number(a.data.pick) || a.data.name.localeCompare(b.data.name, 'cs'));
+    Number(b.data.pick) - Number(a.data.pick) || a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'cs'));
 }
 
 /** Flag shown next to a language name (decorative; the name stays as text). */

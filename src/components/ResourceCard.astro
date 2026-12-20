@@ -8,8 +8,8 @@ const { resource, headingLevel = 3, newTab = false } = Astro.props;
 const ext = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 const d = resource.data;
 const H = `h${headingLevel}`;
-// Screen reader support pill and note: hidden for courses, apps, books and hardware.
-const showA11y = !['course', 'app', 'book', 'hardware'].includes(d.category);
+// Screen reader support pill and note: hidden for courses, apps, books, hardware and recordings.
+const showA11y = !['course', 'app', 'book', 'hardware', 'media'].includes(d.category);
 const month = (ym: string) => {
   const [y, m] = ym.split('-');
   return `${Number(m)}/${y}`;

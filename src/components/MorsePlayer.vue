@@ -3,7 +3,7 @@
 // Rendered on the server as a working form; becomes interactive on hydration.
 // Letters appear one by one as they sound, with no dots and dashes shown,
 // because we learn Morse by ear.
-import { ref, computed, watch, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { MORSE } from '../scripts/morse';
 import WpmTip from './WpmTip.vue';
 
@@ -13,8 +13,9 @@ import WpmTip from './WpmTip.vue';
 // spacing: Farnsworth timing, the gaps between letters and words are stretched
 // to this overall speed (WPM) while the letters keep their own speed. It is the
 // starting position of the spacing slider; leave it out for standard spacing.
+// fromLink: take the text from a shared link (/?t=filip). Homepage only.
 const props = withDefaults(
-  defineProps<{ initialText?: string; title?: string; labelledby?: string; hint?: string; initialWpm?: number; spacing?: number }>(),
+  defineProps<{ initialText?: string; title?: string; labelledby?: string; hint?: string; initialWpm?: number; spacing?: number; fromLink?: boolean }>(),
   { initialText: 'CQ CQ DE DITDIT', title: 'Přehrát text v morseovce', initialWpm: 18 },
 );
 
@@ -37,10 +38,10 @@ const toMorse = (s: string) =>
 const allowed = (c: string) => [...toMorse(c)].every((m) => m === ' ' || MORSE[m]);
 const clean = (s: string) => [...s.normalize('NFC')].filter(allowed).join('');
 const error = ref('');
-function onText(e: Event) {
+const shared = ref(false); // the text came from a shared link
+// Cleans the field the event came from and returns the error to show ('' = fine).
+function check(e: Event, before: string) {
   const el = e.target as HTMLInputElement;
-  // A dead key (´ before a letter) is not finished yet; compositionend comes after it.
-  if ((e as InputEvent).isComposing) return;
   const bad = [...new Set([...el.value.normalize('NFC')].filter((c) => !allowed(c)))];
   if (bad.length) {
     // Drop them and keep the cursor where it was.
@@ -48,11 +49,16 @@ function onText(e: Event) {
     el.value = clean(el.value);
     el.setSelectionRange(caret, caret);
     const shown = bad.slice(0, 5).map((c) => `„${c}“`).join(', ') + (bad.length > 5 ? '…' : '');
-    error.value = `${bad.length > 1 ? 'Znaky' : 'Znak'} ${shown} v morseovce zahrát neumíme. Použij písmena, číslice, mezeru nebo ${PUNCTUATION}`;
-  } else if (e.type === 'input') {
-    error.value = '';
+    return `${bad.length > 1 ? 'Znaky' : 'Znak'} ${shown} v morseovce zahrát neumíme. Použij písmena, číslice, mezeru nebo ${PUNCTUATION}`;
   }
-  text.value = el.value;
+  return e.type === 'input' ? '' : before;
+}
+function onText(e: Event) {
+  // A dead key (´ before a letter) is not finished yet; compositionend comes after it.
+  if ((e as InputEvent).isComposing) return;
+  error.value = check(e, error.value);
+  text.value = (e.target as HTMLInputElement).value;
+  shared.value = false; // it's their own text now
 }
 const PUNCTUATION = Object.keys(MORSE).filter((c) => !/[A-Z0-9]/.test(c)).join(' ');
 const tone = ref(600);
@@ -165,61 +171,165 @@ function stop() {
   playing.value = false;
 }
 
+// "Poslat kamarádovi": a dialog to write a message, which becomes a link to the homepage
+// with the text filled in. Phones open their share menu; elsewhere the link is copied.
+const dialog = ref<HTMLDialogElement>();
+const message = ref('');
+const messageError = ref('');
+const shareStatus = ref('');
+const canShare = ref(false);
+function openShare() {
+  stop();
+  canShare.value = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;
+  // Offer what they wrote in the player, but not our own sample text.
+  message.value = text.value === props.initialText ? '' : text.value.trim();
+  messageError.value = '';
+  shareStatus.value = '';
+  dialog.value?.showModal();
+}
+function onMessage(e: Event) {
+  if ((e as InputEvent).isComposing) return;
+  messageError.value = check(e, messageError.value);
+  message.value = (e.target as HTMLInputElement).value;
+  shareStatus.value = '';
+}
+async function share() {
+  const t = message.value.trim();
+  if (!t) { messageError.value = 'Nejdřív napiš, co chceš poslat.'; return; }
+  messageError.value = '';
+  const url = `${location.origin}/?t=${encodeURIComponent(t)}`;
+  if (canShare.value) {
+    try {
+      await navigator.share({ text: 'Poslechni si, co ti posílám v morseovce:', url });
+      dialog.value?.close();
+      return;
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return; // closed the menu
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    shareStatus.value = 'Odkaz je zkopírovaný, vlož ho do zprávy.';
+  } catch {
+    shareStatus.value = `Zkopíruj si odkaz: ${url}`;
+  }
+}
+
+// Someone opened a shared link: fill the text in and bring the player into view. The sound
+// waits for the Play button, because browsers block it until the first click.
+const form = ref<HTMLFormElement>();
+onMounted(() => {
+  if (!props.fromLink) return;
+  const t = clean(new URLSearchParams(location.search).get('t') ?? '').trim().slice(0, 100);
+  if (!t) return;
+  text.value = t;
+  shared.value = true;
+  const heading = props.labelledby && document.getElementById(props.labelledby);
+  (heading || form.value)?.scrollIntoView({ block: 'start' });
+  form.value?.querySelector<HTMLElement>('[type="submit"]')?.focus({ preventScroll: true });
+});
+
 onBeforeUnmount(stop);
 </script>
 
 <template>
-  <form class="mp" @submit.prevent="playing ? stop() : play()" :aria-labelledby="labelledby ?? 'mp-heading'">
-    <h2 v-if="!labelledby" id="mp-heading" class="mp-title">{{ title }}</h2>
-    <label :class="hint ? 'mp-hint' : 'sr-only'" for="mp-text">{{ hint ?? 'Text' }}</label>
-    <div class="mp-text">
-      <input id="mp-text" :value="text" type="text" aria-describedby="mp-error" @input="onText" @compositionend="onText" autocomplete="off" spellcheck="false" />
-      <button class="btn btn-primary" type="submit"><span aria-hidden="true">{{ playing ? '■' : '▶' }}</span> {{ playing ? 'Zastavit' : 'Přehrát' }}</button>
-    </div>
-    <p id="mp-error" class="mp-error" role="alert">{{ error }}</p>
-    <p class="mp-letters" aria-hidden="true">
-      <template v-for="(l, i) in letters" :key="i">
-        <span v-if="l === null" class="gap"></span>
-        <span v-else class="ch" :class="{ on: i === current }">{{ l }}</span>
-      </template>
-    </p>
-    <div class="mp-row">
-      <div class="mp-field">
-        <span class="mp-label"><label for="mp-speed">Rychlost: {{ wpm }}</label> <WpmTip id="wpm-tip-player" /></span>
-        <input id="mp-speed" v-model.number="wpm" type="range" min="5" max="40" step="1" :aria-valuetext="`${wpm} WPM`" />
+  <!-- One root element: Astro passes its scoped-style attribute to it. -->
+  <div class="mp-root">
+    <form ref="form" class="mp" @submit.prevent="playing ? stop() : play()" :aria-labelledby="labelledby ?? 'mp-heading'">
+      <h2 v-if="!labelledby" id="mp-heading" class="mp-title">{{ title }}</h2>
+      <label id="mp-hint" :class="hint ? 'mp-hint' : 'sr-only'" for="mp-text">{{ shared ? 'Někdo ti posílá zprávu v morseovce. Pusť si ji!' : hint ?? 'Text' }}</label>
+      <div class="mp-text">
+        <input id="mp-text" :value="text" type="text" aria-describedby="mp-error" @input="onText" @compositionend="onText" autocomplete="off" spellcheck="false" />
+        <button class="btn btn-primary mp-btn" type="submit" :aria-describedby="shared ? 'mp-hint' : undefined"><span aria-hidden="true">{{ playing ? '■' : '▶' }}</span><span class="mp-btn-text">{{ playing ? 'Zastavit' : 'Přehrát' }}</span></button>
+        <button class="btn btn-secondary mp-btn mp-share" type="button" aria-haspopup="dialog" title="Poslat kamarádovi" @click="openShare">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          <span class="sr-only">Poslat kamarádovi</span>
+        </button>
       </div>
-      <label class="mp-field">
-        <span class="mp-label">Mezery: {{ gapsText }}</span>
-        <input type="range" min="5" :max="wpm" step="1" :value="effective" :aria-valuetext="gapsText" @input="setGaps" />
-      </label>
-      <label class="mp-field">
-        <span class="mp-label">Tón: {{ tone }} Hz</span>
-        <input v-model.number="tone" type="range" min="400" max="900" step="10" />
-      </label>
-    </div>
-    <p class="mp-status" role="status" aria-live="polite">{{ status }}</p>
-    <div v-if="$slots.default" class="mp-more"><slot /></div>
-  </form>
+      <p id="mp-error" class="mp-error" role="alert">{{ error }}</p>
+      <p class="mp-letters" aria-hidden="true">
+        <template v-for="(l, i) in letters" :key="i">
+          <span v-if="l === null" class="gap"></span>
+          <span v-else class="ch" :class="{ on: i === current }">{{ l }}</span>
+        </template>
+      </p>
+      <p class="sr-only" role="status" aria-live="polite">{{ status }}</p>
+      <details class="mp-settings">
+        <summary class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h8m6 0h4M3 17h4m6 0h8" /><circle cx="14" cy="7" r="3" /><circle cx="10" cy="17" r="3" /></svg>
+          Nastavení
+          <svg class="mp-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="mp-row">
+          <div class="mp-field">
+            <span class="mp-label"><label for="mp-speed">Rychlost: {{ wpm }}</label> <WpmTip id="wpm-tip-player" /></span>
+            <input id="mp-speed" v-model.number="wpm" type="range" min="5" max="40" step="1" :aria-valuetext="`${wpm} WPM`" />
+          </div>
+          <label class="mp-field">
+            <span class="mp-label">Mezery: {{ gapsText }}</span>
+            <input type="range" min="5" :max="wpm" step="1" :value="effective" :aria-valuetext="gapsText" @input="setGaps" />
+          </label>
+          <label class="mp-field">
+            <span class="mp-label">Tón: {{ tone }} Hz</span>
+            <input v-model.number="tone" type="range" min="400" max="900" step="10" />
+          </label>
+        </div>
+      </details>
+      <div v-if="$slots.default" class="mp-more"><slot /></div>
+    </form>
+    <dialog ref="dialog" class="mp-dialog" aria-labelledby="mp-share-title" @click.self="dialog?.close()">
+      <form class="mp-dialog-in" @submit.prevent="share">
+        <h2 id="mp-share-title">Pošli kamarádovi zprávu v morseovce</h2>
+        <label for="mp-message">Tvoje zpráva</label>
+        <input id="mp-message" :value="message" type="text" maxlength="100" placeholder="Ahoj Petře" aria-describedby="mp-message-error" @input="onMessage" @compositionend="onMessage" autocomplete="off" spellcheck="false" autofocus />
+        <p id="mp-message-error" class="mp-error" role="alert">{{ messageError }}</p>
+        <div class="mp-dialog-btns">
+          <button class="btn btn-primary" type="submit">{{ canShare ? 'Poslat odkaz' : 'Zkopírovat odkaz' }}</button>
+          <button class="btn btn-secondary" type="button" @click="dialog?.close()">Zavřít</button>
+        </div>
+        <p class="mp-status" role="status" aria-live="polite">{{ shareStatus }}</p>
+      </form>
+    </dialog>
+  </div>
 </template>
 
 <style scoped>
   .mp { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
   .mp-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 .75rem; }
   .mp-hint { display: block; margin-bottom: .4rem; color: var(--muted); }
-  .mp-more { margin-top: .4rem; font-size: .95rem; color: var(--muted); }
+  .mp-more { margin-top: .9rem; font-size: .95rem; color: var(--muted); }
   .mp-more :deep(p) { margin: 0; }
   .mp-field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; flex: 1 1 11rem; min-width: 0; }
   .mp-label { font-weight: 700; font-size: .95rem; }
   .mp-row { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .mp-text { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .mp-text input { flex: 1 1 10rem; min-width: 0; }
+  .mp-text input { flex: 1 1 5rem; min-width: 0; }
   .mp-error { margin: .5rem 0 0; color: var(--error); font-weight: 700; font-size: .95rem; }
   .mp-error:empty { display: none; }
-  .mp-letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: .8rem 0 .9rem; min-height: 2.2rem; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
+  .mp-letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: .5rem 0; min-height: 2.6rem; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
   .mp-letters .ch { color: var(--muted); transition: color .1s; }
   .mp-letters .ch.on { color: var(--accent); }
   .mp-letters .gap { width: .8rem; }
   input[type="text"] { font: inherit; font-family: var(--font-mono); padding: .45rem .6rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--text); }
   input[type="range"] { accent-color: var(--accent); }
-  .mp-status { min-height: 1.6em; margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
+  .mp-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+  .mp-share { min-width: 2.9rem; padding-inline: .65rem; }
+  /* Phones: play is an icon too; the text stays for screen readers. */
+  @media (max-width: 36rem) {
+    .mp-btn { min-width: 2.9rem; padding-inline: .65rem; }
+    .mp-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .mp-dialog { width: min(30rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+  .mp-dialog::backdrop { background: rgb(0 0 0 / .5); }
+  .mp-dialog-in { padding: 1.25rem; }  /* the padding is here, so a click on the dialog itself is the backdrop */
+  .mp-dialog h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+  .mp-dialog label { display: block; margin-bottom: .3rem; font-weight: 700; }
+  .mp-dialog input { width: 100%; }
+  .mp-dialog-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .mp-dialog .mp-status:not(:empty) { margin-top: .8rem; }
+  .mp-settings summary { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; font-size: .95rem; }
+  .mp-settings summary::-webkit-details-marker { display: none; }
+  .mp-settings[open] .mp-chevron { transform: rotate(180deg); }
+  .mp-settings .mp-row { margin-top: .75rem; }
+  .mp-status { margin: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .9rem; }
 </style>

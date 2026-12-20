@@ -30,6 +30,7 @@ const allNav = [
   { href: '/vybaveni/klice/', label: 'Klíče', description: 'Ruční klíč, pastička, bug a sideswiper: jak fungují a jaký klíč vybrat na začátek.' },
   { href: '/vybaveni/hardware/', label: 'Hardware', description: 'Konkrétní klíče, elektronické klíče, cvičné bzučáky a adaptéry pro připojení klíče k počítači nebo telefonu.' },
   { href: '/materialy/literatura/', label: 'Literatura', description: 'Knihy a volně dostupné texty o telegrafii.' },
+  { href: '/materialy/nahravky-a-videa/', label: 'Nahrávky a videa', description: 'Nahrávky na trénink příjmu a videa ze skutečného telegrafního provozu.' },
   { href: '/na-pasmu/provoz/', label: 'Provoz', description: 'Jak probíhá telegrafní spojení, první QSO a provozní zvyklosti.' },
   { href: '/materialy/reference/', label: 'Reference', description: 'Morseova abeceda se zvukem: písmena, číslice, interpunkce a provozní znaky.' },
   { href: '/na-pasmu/komunita/', label: 'Komunita', description: 'Kluby a místa, kde trénovat s ostatními, videa a užitečné nástroje.' },
@@ -49,7 +50,7 @@ export const nav = allNav.filter((item) => import.meta.env.DEV || !drafts.has(it
 const allGroups = [
   { href: '/zaciname/', label: 'Začínáme', description: 'Proč se telegrafii učit, jak začít, kurzy a cesta pro samouky.' },
   { href: '/vybaveni/', label: 'Vybavení', description: 'Aplikace pro trénink, telegrafní klíče a další hardware.' },
-  { href: '/materialy/', label: 'Materiály', description: 'Knihy o telegrafii a Morseova abeceda se zvukem.' },
+  { href: '/materialy/', label: 'Materiály', description: 'Knihy o telegrafii, nahrávky a videa na poslech a Morseova abeceda se zvukem.' },
   { href: '/na-pasmu/', label: 'Na pásmu', description: 'Telegrafní provoz a místa, kde trénovat s ostatními.' },
 ] as const;
 

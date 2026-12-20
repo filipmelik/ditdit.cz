@@ -1,0 +1,22 @@
+name: "Morse Code Ninja"
+url: https://morsecode.ninja/practice/
+category: media
+order: 1
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [nahrávky, videa]
+summary: "Velká sbírka nahrávek od Kurta Zoglmanna AD0WE: písmena, čísla, slova, volací znaky, věty i celá spojení, od pomalých rychlostí až po hodně rychlé. Nejdřív zazní morseovka, pak správná odpověď. Nahrávky jsou na YouTube i ke stažení."
+goodFor: "poslech na procházce nebo v autě, když zrovna nemůžeš klikat v aplikaci"
+lessGoodFor: "kontrolu, jestli jsi znak poznal správně; nahrávka tě nevyzkouší"
+links:
+  - label: "Kanál na YouTube"
+    url: https://www.youtube.com/channel/UCXrTMfMEhkC9rVyQNU5aZlA
+  - label: "Rady pro začátečníky (Advice)"
+    url: https://morsecode.ninja/advice/
+notes:
+  # Quoted from his story, /pribehy/ok4su/.
+  - author: "Jakub, OK4SU"
+    date: 2026-12
+    text: "S okamžitým rozeznáváním znaků mi pomáhal také další nástroj od Kurta – Morse Ninja. Z jeho nahrávek jsem si vytvořil playlisty, které jsem pasivně poslouchal."
+lastChecked: 2026-12-19

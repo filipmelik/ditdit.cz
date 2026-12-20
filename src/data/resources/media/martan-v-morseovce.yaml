@@ -1,0 +1,16 @@
+name: "The Martian (Marťan) v morseovce"
+url: https://www.youtube.com/watch?v=R4lpuJvekQk&list=PLuw076S8yoUESnDV3GSMdcbVOnVbuFhL1
+category: media
+order: 3
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [nahrávky, audiokniha]
+summary: "Celý román Andyho Weira převedený do morseovky, kapitolu po kapitole, rychlostí 20 WPM (k dispozici i vyšší rychlosti). Na YouTube ho dal Petr Hložek OK2CQR jako trénink příjmu do hlavy."
+goodFor: "dlouhý poslech a čtení celých vět v hlavě, když už znáš všechny znaky"
+lessGoodFor: "úplné začátky, nebo když nejsi úplně zběhlý v angličtině"
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-12
+    text: "Po zvládnutí písmen poslouchám jako audioknihu, abych postoupil na další úroveň a naučil se jak zní celá slova."
+lastChecked: 2026-12-20

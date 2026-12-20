@@ -24,7 +24,7 @@ const resources = defineCollection({
   schema: z.object({
     name: z.string(),
     url: z.url(),
-    category: z.enum(['app', 'hardware', 'book', 'community', 'course', 'link']),
+    category: z.enum(['app', 'hardware', 'book', 'community', 'course', 'media', 'link']),
     platforms: z.array(z.enum(['web', 'ios', 'android', 'windows', 'macos', 'linux', 'device', 'print', 'pdf', 'ebook'])).default([]),
     // Courses only: where it takes place, free text (e.g. "online přes Zoom", "v sídle ČRK, Praha").
     venue: z.string().optional(),
@@ -48,6 +48,8 @@ const resources = defineCollection({
     warnings: z.array(z.string()).default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     pick: z.boolean().default(false),
+    // Lower comes first (after picks); ties are sorted by name.
+    order: z.number().default(100),
     notes: z.array(z.object({
       author: z.string(),
       date: z.string().regex(/^\d{4}-\d{2}$/, 'YYYY-MM'),

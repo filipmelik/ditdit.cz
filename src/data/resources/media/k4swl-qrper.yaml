@@ -1,0 +1,18 @@
+name: "Thomas K4SWL"
+url: https://www.youtube.com/@ThomasK4SWL
+category: media
+order: 2
+platforms: [web]
+price: free
+languages: [angličtina]
+methods: [videa, skutečný provoz]
+summary: "Nesestříhaná videa z aktivací parků (POTA) a vrcholů (SOTA) s malým výkonem, většinou telegrafií. Thomas na nich ukazuje celou aktivaci v reálném čase, takže uslyšíš, jak provoz opravdu probíhá. K tomu píše web QRPer o portable vysílání."
+goodFor: "poslech skutečných spojení v aktivátorském provozu"
+links:
+  - label: "Web QRPer"
+    url: https://qrper.com/
+notes:
+  - author: "Filip, OK1GOD"
+    date: 2026-10
+    text: "Poslech videí z POTA a SOTA aktivací je pro mě hlavní trénink příjmu skutečného provozu."
+lastChecked: 2026-12-19

@@ -14,7 +14,7 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
         Přehled metod, nástrojů, aplikací, literatury a dalších pomůcek pro učení vznešeného umění telegrafie ♥️
       </p>
       <p class="lead">
-        Píšeme ho my, kdo jsme sami nedávno začínali a sdílíme své zkušenosti.
+        Píšeme ho my, kdo jsme sami nedávno začínali, a sdílíme své zkušenosti.
       </p>
       <p class="btns">
         <a class="btn btn-primary" href="/zaciname/jak-zacit/">Chci začít!</a>
@@ -24,7 +24,7 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
 
     <div class="part listen">
       <h2 id="listen-title">Poslechni si, jak telegrafie zní</h2>
-      <MorsePlayer client:visible initialText="ahoj" spacing={12} labelledby="listen-title" hint="Napiš třeba svoje jméno">
+      <MorsePlayer client:load fromLink initialText="ahoj" spacing={12} labelledby="listen-title" hint="Napiš třeba svoje jméno">
         <p>Jak zní jednotlivá písmena, číslice a provozní znaky, si poslechneš v <a href="/materialy/reference/">Morseově abecedě</a>.</p>
       </MorsePlayer>
     </div>
@@ -57,6 +57,14 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
   .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; margin: 0 0 .75rem; }
   /* Thin line between the parts of the page, with the same space above and below. */
   .part { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+  /* Phones: a tighter start, so the player shows on the first screen. */
+  @media (max-width: 36rem) {
+    .hero { padding-top: 1.25rem; }
+    .lead { font-size: 1.05rem; line-height: 1.5; margin-bottom: .5rem; }
+    .btns { gap: .5rem; margin: .9rem 0 0; }
+    .btns .btn { padding-inline: .8rem; }
+    .part { margin-top: 1.5rem; padding-top: 1.5rem; }
+  }
   .listen :global(.mp) { margin-bottom: 0; }
   h2 { margin-top: 0; }
   .stories { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
