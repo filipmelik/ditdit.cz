@@ -264,12 +264,17 @@ onBeforeUnmount(stop);
         </button>
       </div>
       <p id="mp-error" class="mp-error" role="alert">{{ error }}</p>
-      <p class="mp-letters" aria-hidden="true">
-        <template v-for="(l, i) in letters" :key="i">
-          <span v-if="l === null" class="gap"></span>
-          <span v-else class="ch" :class="{ on: i === current }">{{ l }}</span>
-        </template>
-      </p>
+      <!-- Takes no space until something plays, then slides open. -->
+      <div class="mp-out" :class="{ open: playing || letters.length }">
+        <div>
+        <p class="mp-letters" aria-hidden="true">
+          <template v-for="(l, i) in letters" :key="i">
+            <span v-if="l === null" class="gap"></span>
+            <span v-else class="ch" :class="{ on: i === current }">{{ l }}</span>
+          </template>
+        </p>
+        </div>
+      </div>
       <p class="sr-only" role="status" aria-live="polite">{{ status }}</p>
       <details class="mp-settings">
         <summary class="btn btn-secondary">
@@ -323,7 +328,11 @@ onBeforeUnmount(stop);
   .mp-text input { flex: 1 1 5rem; min-width: 0; }
   .mp-error { margin: .5rem 0 0; color: var(--error); font-weight: 700; font-size: .95rem; }
   .mp-error:empty { display: none; }
-  .mp-letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: .5rem 0; min-height: 2.6rem; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
+  .mp-out { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+  .mp-out.open { grid-template-rows: 1fr; }
+  .mp-out > * { overflow: hidden; min-height: 0; }
+  @media (prefers-reduced-motion: reduce) { .mp-out { transition: none; } }
+  .mp-letters { display: flex; flex-wrap: wrap; gap: .15rem .5rem; margin: 0; padding: .5rem 0; min-height: 3.6rem; box-sizing: border-box; font-size: 1.7rem; font-weight: 700; letter-spacing: .05em; }
   .mp-letters .ch { color: var(--muted); transition: color .1s; }
   .mp-letters .ch.on { color: var(--accent); }
   .mp-letters .gap { width: .8rem; }
@@ -344,6 +353,10 @@ onBeforeUnmount(stop);
   .mp-dialog input { width: 100%; }
   .mp-dialog-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
   .mp-dialog .mp-status:not(:empty) { margin-top: .8rem; }
+  /* More room while the letter line is closed; it shrinks as the line slides open. */
+  .mp-settings { margin-top: .75rem; transition: margin-top .25s ease; }
+  .mp-out:not(.open) ~ .mp-settings { margin-top: 1.25rem; }
+  @media (prefers-reduced-motion: reduce) { .mp-settings { transition: none; } }
   .mp-settings summary { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; font-size: .95rem; }
   .mp-settings summary::-webkit-details-marker { display: none; }
   .mp-settings[open] .mp-chevron { transform: rotate(180deg); }

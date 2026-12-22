@@ -1,9 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import MorsePlayer from '../components/MorsePlayer.vue';
-import { site } from '../data/site';
+import { site, news, NEWS_DAYS } from '../data/site';
 import { getStories } from '../scripts/stories';
 
+// Newest news item, unless it's older than NEWS_DAYS at build time. The site is
+// only rebuilt on changes, so a small script also hides it once it expires.
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date))[0];
+const until = latest && new Date(new Date(latest.date).getTime() + NEWS_DAYS * 864e5);
+const showNews = latest && until! > new Date();
+// "20. 12. 26": day, month and the short year.
+const newsDate = latest && (([y, m, d]) => `${+d}.\u00a0${+m}.\u00a0${y.slice(2)}`)(latest.date.split('-'));
 const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homepage).slice(0, 3);
 ---
 <Base title="Průvodce světem CW pro telegrafisty – začátečníky" description={site.description}>
@@ -20,6 +27,14 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
         <a class="btn btn-primary" href="/zaciname/jak-zacit/">Chci začít!</a>
         <a class="btn btn-secondary" href="/zaciname/proc-telegrafie/">Proč se učit telegrafii?</a>
       </p>
+      {showNews && (<>
+        <p class="news" data-until={until!.toISOString()}>
+          <span class="news-tag">Novinka <time datetime={latest.date}>{newsDate}</time>:</span> {latest.text} <a href={latest.href}>{latest.link}</a>
+        </p>
+        <script is:inline>
+          document.querySelectorAll('.news[data-until]').forEach((el) => { if (new Date(el.dataset.until) < new Date()) el.remove(); });
+        </script>
+      </>)}
     </section>
 
     <div class="part listen">
@@ -67,6 +82,8 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
   }
   .listen :global(.mp) { margin-bottom: 0; }
   h2 { margin-top: 0; }
+  .news { margin: 1.25rem 0 0; font-size: .95rem; color: var(--muted); }
+  .news-tag { font-weight: 700; color: var(--text); }
   .stories { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
   .stories li { position: relative; display: flex; gap: .9rem; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: .8rem 1rem; }
   .stories li:hover, .stories li:focus-within { border-color: var(--accent); }
