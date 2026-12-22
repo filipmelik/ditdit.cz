@@ -27,14 +27,11 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
         <a class="btn btn-primary" href="/zaciname/jak-zacit/">Chci začít!</a>
         <a class="btn btn-secondary" href="/zaciname/proc-telegrafie/">Proč se učit telegrafii?</a>
       </p>
-      {showNews && (<>
+      {showNews && (
         <p class="news" data-until={until!.toISOString()}>
           <span class="news-tag">Novinka <time datetime={latest.date}>{newsDate}</time>:</span> {latest.text} <a href={latest.href}>{latest.link}</a>
         </p>
-        <script is:inline>
-          document.querySelectorAll('.news[data-until]').forEach((el) => { if (new Date(el.dataset.until) < new Date()) el.remove(); });
-        </script>
-      </>)}
+      )}
     </section>
 
     <div class="part listen">
@@ -66,6 +63,13 @@ const stories = (await getStories()).filter((s) => !s.data.draft && s.data.homep
     </section>
   </div>
 </Base>
+
+<script>
+  // Not is:inline: the site's Content Security Policy blocks scripts Astro doesn't process.
+  document.querySelectorAll<HTMLElement>('.news[data-until]').forEach((el) => {
+    if (new Date(el.dataset.until!) < new Date()) el.remove();
+  });
+</script>
 
 <style>
   .hero { padding: 2.5rem 0 0; max-width: 46rem; }
