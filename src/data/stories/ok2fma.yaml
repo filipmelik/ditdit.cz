@@ -1,0 +1,9 @@
+callsign: OK2FMA
+name: Honza
+article: /pribehy/ok2fma/
+teaser: "První rádio si postavil ve dvanácti, do morseovky se pustil jako samouk až po sedmdesátce. Začal na LCWO rovnou na 35 WPM s dlouhými mezerami a teď se těší na první spojení."
+order: 4
+homepage: false
+photo: { file: ok2fma, width: 240, height: 240 }
+learned: self
+hook: "Morseovku se učí sám v 73 letech a těší se na první spojení."

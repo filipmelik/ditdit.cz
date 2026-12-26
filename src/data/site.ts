@@ -24,6 +24,7 @@ export const site = {
 // for NEWS_DAYS after its date, so it never shows something stale.
 export const NEWS_DAYS = 60;
 export const news: { date: string; text: string; link: string; href: string }[] = [
+  { date: '2026-12-26', text: 'Přidali jsme', link: 'příběh Honzy OK2FMA', href: '/pribehy/ok2fma/' },
   { date: '2026-12-20', text: 'Nová stránka', link: 'Nahrávky a videa', href: '/materialy/nahravky-a-videa/' },
   { date: '2026-12-19', text: 'Přidali jsme', link: 'příběh Jakuba OK4SU', href: '/pribehy/ok4su/' },
 ];
