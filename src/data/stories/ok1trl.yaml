@@ -1,0 +1,9 @@
+callsign: OK1TRL
+name: Ondra
+article: /pribehy/ok1trl/
+teaser: "Je teprve na začátku a sází na praxi: referenční klíče, trénink spojení na Quanshengu a každou neděli večer pomalé telegrafní kolečko s kamarády na dvoumetru."
+order: 5
+homepage: false
+learned: self
+photo: { file: ok1trl, width: 320, height: 320 }  # from his X profile
+hook: "Každou neděli večer pomalu pípá s kamarády v sudetském kolečku na dvoumetru."
