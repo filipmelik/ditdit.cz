@@ -1,8 +1,9 @@
 callsign: OK1PTR
 name: Petr
 article: /pribehy/ok1ptr/
-order: 2
-teaser: "Příběh se připravuje."
+teaser: "Zkouška z telegrafie ho kdysi odradila na pár desítek let. Pak na radu zkušenějšího telegrafisty zpomalil na 12 WPM, za dva týdny uměl celou abecedu a za 20 dní měl první spojení."
+order: 3
+homepage: false
 photo: { file: ok1ptr, width: 240, height: 240 }  # from QRZ.com
 learned: self
-draft: true
+hook: "Zpomalil na 12 WPM a za 20 dní měl první spojení."
