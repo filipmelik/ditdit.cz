@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { site } from '../data/site';
+import { site, storiesFeed } from '../data/site';
 
 interface Props {
   title: string;
@@ -27,6 +27,7 @@ const props = Astro.props;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="alternate" type="application/rss+xml" href={storiesFeed.href} title={storiesFeed.title} />
     <script is:inline src="/js/theme.js"></script>
     <Seo {...props} />
   </head>

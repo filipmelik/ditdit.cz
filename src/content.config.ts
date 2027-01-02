@@ -80,6 +80,8 @@ const stories = defineCollection({
     // Defaults to https://www.qrz.com/db/<callsign>.
     qrz: z.url().optional(),
     article: z.string(),
+    // Day the story went live, YYYY-MM-DD; orders the RSS feed. Required unless draft.
+    published: z.coerce.date().optional(),
     // Photo in public/images/stories/<file>.{avif,jpg}, square, about 240 px.
     photo: z.object({ file: z.string(), width: z.number(), height: z.number() }).optional(),
     teaser: z.string().optional(),
@@ -94,7 +96,7 @@ const stories = defineCollection({
     // false: only on /pribehy/, not in the homepage teaser (which shows the first three).
     homepage: z.boolean().default(true),
     draft: z.boolean().default(false),
-  }),
+  }).refine((d) => d.draft || d.published, { path: ['published'], message: 'published (YYYY-MM-DD) is required once the story is not a draft' }),
 });
 
 export const collections = { resources, stories };

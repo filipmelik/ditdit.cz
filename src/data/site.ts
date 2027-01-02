@@ -31,6 +31,13 @@ export const news: { date: string; text: string; link: string; href: string }[] 
   { date: '2026-12-19', text: 'Přidali jsme', link: 'příběh Jakuba OK4SU', href: '/pribehy/ok4su/' },
 ];
 
+/** RSS feed of the stories (src/pages/pribehy/rss.xml.ts). */
+export const storiesFeed = {
+  href: '/pribehy/rss.xml',
+  title: 'ditdit.cz – Příběhy telegrafistů',
+  description: 'Radioamatéři popisují, jak se naučili telegrafii a jak proběhlo jejich první telegrafní spojení.',
+};
+
 /** Main navigation, in order. Also drives the home page and llms.txt. */
 const allNav = [
   { href: '/zaciname/proc-telegrafie/', label: 'Proč telegrafie', description: 'Důvody, proč se telegrafii věnovat i dnes, i když už není pro radioamatéry povinná.' },
